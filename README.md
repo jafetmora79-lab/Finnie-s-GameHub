@@ -34,6 +34,7 @@ Edit **`games.json`** only. Each game is one object:
 - `screenshots` can be empty (a placeholder image shows). The first image is the cover; extra ones become thumbnails.
 - Remove `"placeholder": true` once a game has real details.
 - Keep images small (about 800px wide, PNG or WebP, ideally under 150 KB each) and put them in `images/`.
+- `theme` sets the page colours when the title is clicked: `to` is the gradient colour (it fades from black) and `accent` is the highlight colour.
 - Each game's description is its own text. Keep them separate.
 
 ## Still to supply for the placeholder games

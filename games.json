@@ -7,25 +7,35 @@
     "description": "A cosy antique-shop sim. Buy, restore and sell antiques in a snowy mountain town over three weeks, while a mystery around the Harlan estate slowly unfolds.",
     "screenshots": [],
     "demoUrl": "https://jafetmora79-lab.github.io/Second-Hand/",
-    "repoUrl": "https://github.com/jafetmora79-lab/Second-Hand"
+    "repoUrl": "https://github.com/jafetmora79-lab/Second-Hand",
+    "theme": {
+      "to": "#2f8f9d",
+      "accent": "#7fd6e0"
+    }
   },
   {
     "id": "the-veil",
     "title": "The Veil",
-    "placeholder": true,
-    "status": null,
-    "description": null,
+    "status": "In development",
+    "description": "A first-person, low-poly, pixel-textured survival-horror game set in the fictional town of Greyhaven. The current build is a playable opening: wake up, drive into town and run a few errands.",
     "screenshots": [],
-    "demoUrl": null
+    "demoUrl": null,
+    "theme": {
+      "to": "#5a5f68",
+      "accent": "#c3c8d0"
+    }
   },
   {
     "id": "quarry-days",
     "title": "Quarry Days",
-    "placeholder": true,
-    "status": null,
-    "description": null,
+    "status": "Early prototype",
+    "description": "A first-person quarry game. Mine limestone, coal and iron ore, sell what you dig, buy upgrades, and place a crusher to turn limestone into crushed stone.",
     "screenshots": [],
-    "demoUrl": null
+    "demoUrl": null,
+    "theme": {
+      "to": "#c9a227",
+      "accent": "#f5d65c"
+    }
   },
   {
     "id": "timberlane",
@@ -34,6 +44,10 @@
     "status": null,
     "description": null,
     "screenshots": [],
-    "demoUrl": null
+    "demoUrl": null,
+    "theme": {
+      "to": "#7b4a26",
+      "accent": "#e0a066"
+    }
   }
 ]

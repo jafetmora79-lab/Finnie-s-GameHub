@@ -10,6 +10,26 @@
   }
   function safeUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null; }
 
+  var DEFAULT = { to: '#0b3d91', accent: '#6ea8ff' };
+  var current = null;
+  var meta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(t) {
+    var r = document.documentElement.style;
+    r.setProperty('--to', t.to || DEFAULT.to);
+    r.setProperty('--accent', t.accent || DEFAULT.accent);
+    if (meta) meta.setAttribute('content', '#000000');
+  }
+  function select(g, cardEl, btn) {
+    [].forEach.call(document.querySelectorAll('.card.active'), function (c) { c.classList.remove('active'); });
+    [].forEach.call(document.querySelectorAll('.title-btn'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+    if (current === g.id || !g.theme) { current = null; applyTheme(DEFAULT); return; }
+    current = g.id;
+    applyTheme(g.theme);
+    cardEl.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+  }
+
   function card(g) {
     var isPh = !!g.placeholder;
     var c = el('article', 'card' + (isPh ? ' placeholder' : ''));
@@ -41,7 +61,14 @@
     }
 
     var body = el('div', 'body');
-    body.appendChild(el('h3', null, g.title));
+    var h = el('h3');
+    var tb = el('button', 'title-btn', g.title);
+    tb.type = 'button';
+    tb.setAttribute('aria-pressed', 'false');
+    tb.title = 'Click to change the page mood';
+    tb.onclick = function () { select(g, c, tb); };
+    h.appendChild(tb);
+    body.appendChild(h);
 
     var badges = el('div', 'badges');
     badges.appendChild(g.status ? el('span', 'badge', g.status) : el('span', 'badge todo', 'Status: to be added'));
