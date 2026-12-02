@@ -30,7 +30,7 @@ Edit **`games.json`** only. Each game is one object:
 ```
 
 - `demoUrl` is optional; the "Play demo" button only shows when it is set.
-- `jam` and `repoUrl` are optional.
+- `jam`, `jamDeadline` (like `2026-12-18`, shows a days-left count) and `repoUrl` are optional.
 - `screenshots` can be empty (a placeholder image shows). The first image is the cover; extra ones become thumbnails.
 - Remove `"placeholder": true` once a game has real details.
 - Keep images small (about 800px wide, PNG or WebP, ideally under 150 KB each) and put them in `images/`.
@@ -48,6 +48,10 @@ For **The Veil**, **Quarry Days** and **Timberlane**, fill in: `description`, `s
 1. Commit and push to the `main` branch (index.html must be at the repo root).
 2. On GitHub: **Settings → Pages → Build and deployment**, set **Source: Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
 3. After a minute the site is live at `https://jafetmora79-lab.github.io/Finnie-s-GameHub/`.
+
+## Font
+
+Page text uses `fonts/VeilPixel.ttf`, the pixel font from The Veil and Worth a Fortune. It was generated from DejaVu Sans Bold (free licence). It is drawn on a 13px grid, so sizes stay at multiples of 13px (13, 26, 52) to keep the pixels crisp.
 
 ## About the jam entry
 

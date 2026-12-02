@@ -1,6 +1,6 @@
 (function () {
   var PLACEHOLDER = 'images/placeholder.svg';
-  var root = document.getElementById('games');
+  var root = document.getElementById('games-grid');
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -98,11 +98,28 @@
     return c;
   }
 
+  // Link to the jam entry from the hero. It only links out; nothing is embedded.
+  function jamBanner(list) {
+    var g = list.filter(function (x) { return x.jam && safeUrl(x.demoUrl); })[0];
+    if (!g) return;
+    var cta = document.getElementById('jam-cta'), note = document.getElementById('jam-note');
+    cta.textContent = 'Play ' + g.title.split(':')[0];
+    cta.href = safeUrl(g.demoUrl); cta.target = '_blank'; cta.rel = 'noopener noreferrer';
+    cta.hidden = false;
+    var text = g.jam;
+    if (g.jamDeadline) {
+      var days = Math.ceil((new Date(g.jamDeadline + 'T23:59:59') - new Date()) / 86400000);
+      if (days >= 0) text = g.jam.split(' · ')[0] + ': ' + (days === 0 ? 'last day!' : days + (days === 1 ? ' day' : ' days') + ' left');
+    }
+    note.textContent = text; note.hidden = false;
+  }
+
   fetch('games.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
       root.textContent = '';
       list.forEach(function (g) { root.appendChild(card(g)); });
+      jamBanner(list);
     })
     .catch(function () {
       root.textContent = '';
