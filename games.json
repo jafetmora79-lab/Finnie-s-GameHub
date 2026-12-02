@@ -1,0 +1,39 @@
+[
+  {
+    "id": "worth-a-fortune",
+    "title": "Worth a Fortune: Antique Shop Simulator",
+    "status": "Entered in a game jam",
+    "jam": "OpenGame Game Jam #1 · deadline 18 Dec 2026",
+    "description": "A cosy antique-shop sim. Buy, restore and sell antiques in a snowy mountain town over three weeks, while a mystery around the Harlan estate slowly unfolds.",
+    "screenshots": [],
+    "demoUrl": "https://jafetmora79-lab.github.io/Second-Hand/",
+    "repoUrl": "https://github.com/jafetmora79-lab/Second-Hand"
+  },
+  {
+    "id": "the-veil",
+    "title": "The Veil",
+    "placeholder": true,
+    "status": null,
+    "description": null,
+    "screenshots": [],
+    "demoUrl": null
+  },
+  {
+    "id": "quarry-days",
+    "title": "Quarry Days",
+    "placeholder": true,
+    "status": null,
+    "description": null,
+    "screenshots": [],
+    "demoUrl": null
+  },
+  {
+    "id": "timberlane",
+    "title": "Timberlane",
+    "placeholder": true,
+    "status": null,
+    "description": null,
+    "screenshots": [],
+    "demoUrl": null
+  }
+]
