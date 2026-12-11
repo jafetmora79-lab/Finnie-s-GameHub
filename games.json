@@ -17,10 +17,10 @@
   {
     "id": "the-veil",
     "title": "The Veil",
-    "status": "In development",
-    "description": "A first-person, low-poly, pixel-textured survival-horror game set in the fictional town of Greyhaven. The current build is a playable opening: wake up, drive into town and run a few errands.",
+    "status": "Playable demo",
+    "description": "A first-person, PS1-style survival-horror game set in the fictional town of Greyhaven. The demo covers the first three chapters: a quiet Friday evening, a last stop in town, and the night the mist arrives.",
     "screenshots": [],
-    "demoUrl": null,
+    "demoUrl": "https://jafetmora79-lab.github.io/TheVeil/demo/",
     "theme": {
       "to": "#5a5f68",
       "accent": "#c3c8d0"
