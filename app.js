@@ -127,7 +127,7 @@
   /* ---------- cards ---------- */
   function card(g) {
     var p = parts(g.title);
-    var c = el('article', 'card' + (g.placeholder ? ' placeholder' : '') + (g.tag ? ' feat' : ''));
+    var c = el('article', 'card' + (g.placeholder ? ' placeholder' : '') + ((g.tag || g.jam) ? ' feat' : ''));
     c.id = 'g-' + g.id;
     c.style.setProperty('--c', accent(g));
 
