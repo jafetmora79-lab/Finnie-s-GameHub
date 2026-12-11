@@ -95,7 +95,11 @@
     if (actions.children.length) body.appendChild(actions);
 
     c.appendChild(body);
-    return c;
+
+    // Each card sits in its own slot (CSS pushes the block out from the back on hover/focus).
+    var slot = el('div', 'slot');
+    slot.appendChild(c);
+    return slot;
   }
 
   // Link to the jam entry from the hero. It only links out; nothing is embedded.

@@ -27,7 +27,7 @@ a{color:var(--accent)}
 .nav nav a{color:var(--muted);text-decoration:none}
 .nav nav a:hover,.nav nav a:focus-visible{color:var(--accent)}
 
-main{max-width:1040px;margin:0 auto;padding:0 16px 2rem}
+main{max-width:1160px;margin:0 auto;padding:0 16px 2rem}
 
 /* hero */
 .hero{text-align:center;padding:3.2rem 0 2rem}
@@ -46,10 +46,12 @@ h2::after{content:"";flex:1;height:0;border-top:3px dotted var(--edge)}
 .panel,.card{background:var(--glass);border:3px solid var(--edge);border-radius:0;box-shadow:6px 6px 0 rgba(0,0,0,.55);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .panel{padding:1.2rem 1.5rem;margin-top:3rem}.panel h2{margin-top:0}.panel p{margin:0;max-width:60ch}
-.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,border-color .4s,box-shadow .4s}
+.grid{display:grid;gap:34px 32px;justify-content:center;grid-template-columns:repeat(auto-fill,minmax(min(100%,226px),240px))}
+.card{display:flex;flex-direction:column;overflow:hidden;position:relative;transform-style:preserve-3d;will-change:transform;
+  transition:transform .2s steps(4),border-color .4s,box-shadow .2s steps(4)}
 .card.active{border-color:var(--accent);box-shadow:6px 6px 0 var(--accent)}
-.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0d1424;border-bottom:3px solid var(--edge)}
+.card.active.lift{box-shadow:4px 4px 0 var(--accent),8px 8px 0 var(--accent),12px 12px 0 rgba(0,0,0,.6),16px 16px 0 rgba(0,0,0,.4)}
+.shot{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0d1424;border-bottom:3px solid var(--edge)}
 .thumbs{display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.35);border-bottom:3px solid var(--edge)}
 .thumbs button{padding:0;border:2px solid transparent;background:none;cursor:pointer;width:56px;height:36px;overflow:hidden}
 .thumbs button[aria-current="true"]{border-color:var(--accent)}
@@ -86,5 +88,50 @@ footer p{margin:.2rem 0}
   .hero h1{font-size:52px}
   .lead{font-size:13px;max-width:44ch}
 }
-@media (prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px)}}
+
 @media (prefers-reduced-motion:reduce){:root{transition:none}.card,.btn{transition:none}html{scroll-behavior:auto}}
+
+/* ---------- slots: each card sits in its own recess; on hover the block is pushed out from the back ---------- */
+.slot{--d:8px;position:relative;padding:var(--d);background:#02040a;border:4px solid #000;
+  box-shadow:inset 6px 6px 0 rgba(0,0,0,.85),inset -4px -4px 0 rgba(255,255,255,.06)}
+.card{--side:color-mix(in srgb,var(--accent) 38%,#000);position:relative;transform:none;will-change:transform;
+  background:#0b1020;border:4px solid #000;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:transform .14s steps(3),box-shadow .14s steps(3)}
+.card.placeholder{border-style:solid;background:#0b1020;outline:3px dashed var(--edge);outline-offset:-10px}
+.card.active{border-color:var(--accent);box-shadow:none}
+.shot{border-bottom:4px solid #000}
+.thumbs{border-bottom:4px solid #000}
+.slot:focus-within{z-index:2}
+.slot:focus-within .card,
+.slot.is-out .card{transform:translate(calc(var(--d) * -1),calc(var(--d) * -1));
+  box-shadow:1px 1px 0 var(--side),2px 2px 0 var(--side),3px 3px 0 var(--side),4px 4px 0 var(--side),5px 5px 0 var(--side),6px 6px 0 var(--side),7px 7px 0 var(--side),8px 8px 0 var(--side),9px 9px 0 #000,10px 10px 0 #000,11px 11px 0 #000,12px 12px 0 #000}
+.slot:focus-within .card .shot,.slot.is-out .card .shot{filter:brightness(1.12)}
+@media (hover:hover){.slot:hover{z-index:2}.slot:hover .card{transform:translate(calc(var(--d) * -1),calc(var(--d) * -1));
+  box-shadow:1px 1px 0 var(--side),2px 2px 0 var(--side),3px 3px 0 var(--side),4px 4px 0 var(--side),5px 5px 0 var(--side),6px 6px 0 var(--side),7px 7px 0 var(--side),8px 8px 0 var(--side),9px 9px 0 #000,10px 10px 0 #000,11px 11px 0 #000,12px 12px 0 #000}
+  .slot:hover .card .shot{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* ---------- chunky candy buttons: stepped (pixel) rounded corners, black outline, shine dashes ---------- */
+.btn{--pxr:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px);
+  position:relative;isolation:isolate;background:none;border:0;box-shadow:none;color:#050505;
+  padding:.7rem 1.7rem;margin:8px 8px 12px;line-height:1.4;transform:none;
+  transition:transform .08s steps(2),filter .2s}
+.btn::before,.btn::after{content:"";position:absolute;z-index:-1;width:auto;height:auto;opacity:1;box-shadow:none;clip-path:var(--pxr)}
+.btn::before{left:-4px;right:-4px;top:-4px;bottom:-8px;background:#000}
+.btn::after{inset:0;background:
+  linear-gradient(#fff,#fff) 12px 5px/10px 2px no-repeat,
+  linear-gradient(#fff,#fff) 26px 5px/4px 2px no-repeat,
+  linear-gradient(transparent calc(100% - 5px),rgba(0,0,0,.25) 0),
+  var(--accent)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.12);transform:none}
+.btn:active{transform:translateY(4px)}
+.btn:active::before{bottom:-4px}
+.btn.ghost{color:var(--ink);background:none;box-shadow:none}
+.btn.ghost::after{background:
+  linear-gradient(#fff,#fff) 12px 5px/10px 2px no-repeat,
+  linear-gradient(#fff,#fff) 26px 5px/4px 2px no-repeat,
+  linear-gradient(transparent calc(100% - 5px),rgba(0,0,0,.35) 0),
+  #1b2547}
+.cta{gap:22px}.actions{gap:18px;padding:.6rem 0 .4rem}
+.slot{display:flex}.slot .card{flex:1;min-width:0}
+.slot{margin-bottom:6px}
