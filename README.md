@@ -21,20 +21,19 @@ Edit **`games.json`** only. Each game is one object:
   "id": "my-game",
   "title": "My Game",
   "status": "In development",
-  "jam": "Optional jam name and deadline",
+  "jam": "Optional jam name",
   "description": "One or two sentences.",
   "screenshots": ["images/my-game-1.png", "images/my-game-2.png"],
-  "demoUrl": "https://example.com/play/",
-  "repoUrl": "https://github.com/you/my-game"
+  "demoUrl": "https://example.com/play/"
 }
 ```
 
 - `demoUrl` is optional; the "Play demo" button only shows when it is set.
-- `jam`, `jamDeadline` (like `2026-12-18`, shows a days-left count) and `repoUrl` are optional.
-- `screenshots` can be empty (a placeholder image shows). The first image is the cover; extra ones become thumbnails.
+- `jam` (for example "OpenGame Game Jam #1") is optional. You can also add `jamDeadline` (like `2026-12-18`) to show a days-left count in the banner.
+- `screenshots` can be empty (a placeholder image shows). The first image is the card cover.
 - Remove `"placeholder": true` once a game has real details.
 - Keep images small (about 800px wide, PNG or WebP, ideally under 150 KB each) and put them in `images/`.
-- `theme` sets the page colours when the title is clicked: `to` is the gradient colour (it fades from black) and `accent` is the highlight colour.
+- `theme.accent` sets the colour of the card's glow and the page glow while the game is in the banner.
 - Each game's description is its own text. Keep them separate.
 
 ## Featured banner

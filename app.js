@@ -48,10 +48,12 @@
     var kick = h.kicker || g.status || '';
     var dl = daysLeft(g);
     if (g.jam) kick = g.jam.split(' · ')[0] + (dl != null ? ' · ' + dl + (dl === 1 ? ' day' : ' days') + ' left' : '');
+    var subText = p.sub;
+    if (g.jam && !subText) subText = h.kicker || '';
     if (g.tag) kick = g.tag + (kick ? ' \u00b7 ' + kick : '');
     if (kick) c.appendChild(el('p', 'kick', kick));
     c.appendChild(el('h1', null, p.main));
-    if (p.sub) c.appendChild(el('p', 'sub', p.sub));
+    if (subText) c.appendChild(el('p', 'sub', subText));
     c.appendChild(el('div', 'bar'));
     var blurb = h.blurb || g.description;
     if (blurb) c.appendChild(el('p', 'blurb', blurb));
@@ -141,7 +143,8 @@
 
     var body = el('div', 'in');
     body.appendChild(el('h3', null, p.main));
-    if (p.sub) body.appendChild(el('p', 'sub', p.sub));
+    var cardSub = p.sub || (g.hero && g.hero.kicker) || '';
+    if (cardSub) body.appendChild(el('p', 'sub', cardSub));
 
     var badges = el('div', 'badges');
     badges.appendChild(el('span', 'badge', g.status || 'In the workshop'));
