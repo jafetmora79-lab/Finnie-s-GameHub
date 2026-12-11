@@ -1,6 +1,11 @@
 (function () {
   var PLACEHOLDER = 'images/placeholder.svg';
-  var root = document.getElementById('games-grid');
+  var ROTATE_MS = 7000;
+  var grid = document.getElementById('games-grid');
+  var slidesEl = document.getElementById('slides');
+  var dotsEl = document.getElementById('dots');
+  var feature = document.getElementById('feature');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -9,69 +14,133 @@
     return n;
   }
   function safeUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : null; }
-
-  var DEFAULT = { to: '#0b3d91', accent: '#6ea8ff' };
-  var current = null;
-  var themes = {};
-  var meta = document.querySelector('meta[name="theme-color"]');
-
-  function applyTheme(t) {
-    var r = document.documentElement.style;
-    r.setProperty('--to', t.to || DEFAULT.to);
-    r.setProperty('--accent', t.accent || DEFAULT.accent);
-    if (meta) meta.setAttribute('content', '#000000');
+  function parts(title) {
+    var i = title.indexOf(':');
+    return i < 0 ? { main: title, sub: '' } : { main: title.slice(0, i), sub: title.slice(i + 1).trim() };
   }
-  function restore() { applyTheme(current && themes[current] ? themes[current] : DEFAULT); }
-  function select(g, cardEl, btn) {
-    [].forEach.call(document.querySelectorAll('.card.active'), function (c) { c.classList.remove('active'); });
-    [].forEach.call(document.querySelectorAll('.title-btn'), function (b) { b.setAttribute('aria-pressed', 'false'); });
-    if (current === g.id || !g.theme) { current = null; applyTheme(DEFAULT); return; }
-    current = g.id;
-    applyTheme(g.theme);
-    cardEl.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
+  function accent(g) { return (g.theme && g.theme.accent) || '#9aa3ff'; }
+  function daysLeft(g) {
+    if (!g.jamDeadline) return null;
+    var d = Math.ceil((new Date(g.jamDeadline + 'T23:59:59') - new Date()) / 86400000);
+    return d >= 0 ? d : null;
+  }
+  function playLabel(g) { return g.playLabel || 'Play demo'; }
+
+  /* ---------- featured banner (rotates) ---------- */
+  var slides = [], dots = [], current = -1, timer = null, paused = false;
+
+  function buildSlide(g, i) {
+    var h = g.hero, p = parts(g.title);
+    var s = el('article', 'slide');
+    s.setAttribute('role', 'group');
+    s.setAttribute('aria-roledescription', 'slide');
+    s.setAttribute('aria-label', (i + 1) + ' of ' + FEATURED.length + ': ' + p.main);
+    s.setAttribute('aria-hidden', 'true');
+
+    var img = el('img', 'art');
+    img.alt = '';
+    img.decoding = 'async';
+    img.style.objectPosition = h.focus || '50% 50%';
+    img.dataset.src = h.image;
+    s.appendChild(img);
+
+    var c = el('div', 'copy');
+    var kick = h.kicker || g.status || '';
+    var dl = daysLeft(g);
+    if (g.jam) kick = g.jam.split(' · ')[0] + (dl != null ? ' · ' + dl + (dl === 1 ? ' day' : ' days') + ' left' : '');
+    if (kick) c.appendChild(el('p', 'kick', kick));
+    c.appendChild(el('h1', null, p.main));
+    if (p.sub) c.appendChild(el('p', 'sub', p.sub));
+    c.appendChild(el('div', 'bar'));
+    var blurb = h.blurb || g.description;
+    if (blurb) c.appendChild(el('p', 'blurb', blurb));
+
+    var cta = el('div', 'cta');
+    var demo = safeUrl(g.demoUrl);
+    if (demo) {
+      var a = el('a', 'play', playLabel(g));
+      a.href = demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
+      cta.appendChild(a);
+    }
+    var more = el('a', 'more', 'See more →');
+    more.href = '#g-' + g.id;
+    more.onclick = function (e) {
+      var card = document.getElementById('g-' + g.id);
+      if (!card) return;
+      e.preventDefault();
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      card.classList.add('flash');
+      setTimeout(function () { card.classList.remove('flash'); }, 1600);
+    };
+    cta.appendChild(more);
+    c.appendChild(cta);
+    s.appendChild(c);
+    return s;
   }
 
+  function load(i) {                      // images load only when a slide is shown or next in line
+    var img = slides[i] && slides[i].querySelector('.art');
+    if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+  }
+
+  function show(i) {
+    if (!slides.length || i === current) return;
+    var prev = current;
+    load(i); load((i + 1) % slides.length);
+    slides.forEach(function (s) { s.classList.remove('out'); });
+    if (prev >= 0) { slides[prev].classList.remove('on'); slides[prev].classList.add('out'); slides[prev].setAttribute('aria-hidden', 'true'); }
+    slides[i].classList.add('on'); slides[i].removeAttribute('aria-hidden');
+    dots.forEach(function (d, k) { k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'); });
+    document.documentElement.style.setProperty('--tint', accent(FEATURED[i]));
+    current = i;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (reduce || paused || slides.length < 2 || document.hidden) return;
+    timer = setTimeout(function () { show((current + 1) % slides.length); schedule(); }, ROTATE_MS);
+  }
+
+  var FEATURED = [];
+  function initFeature(list) {
+    FEATURED = list.filter(function (g) { return g.hero && g.hero.image; });
+    if (!FEATURED.length) { feature.hidden = true; return; }
+    FEATURED.forEach(function (g, i) {
+      var s = buildSlide(g, i); slides.push(s); slidesEl.appendChild(s);
+      var d = el('button'); d.type = 'button';
+      d.setAttribute('aria-label', 'Show ' + parts(g.title).main);
+      d.onclick = function () { show(i); schedule(); };
+      dots.push(d); dotsEl.appendChild(d);
+    });
+    if (FEATURED.length < 2) dotsEl.hidden = true;
+    show(0);
+    feature.addEventListener('pointerenter', function () { paused = true; schedule(); });
+    feature.addEventListener('pointerleave', function () { paused = false; schedule(); });
+    feature.addEventListener('focusin', function () { paused = true; schedule(); });
+    feature.addEventListener('focusout', function () { paused = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
+
+  /* ---------- cards ---------- */
   function card(g) {
-    var isPh = !!g.placeholder;
-    var c = el('article', 'card' + (isPh ? ' placeholder' : ''));
-    var shots = (g.screenshots || []).filter(Boolean);
+    var p = parts(g.title);
+    var c = el('article', 'card' + (g.placeholder ? ' placeholder' : ''));
+    c.id = 'g-' + g.id;
+    c.style.setProperty('--c', accent(g));
 
+    var shots = (g.screenshots || []).filter(Boolean);
     var img = el('img', 'shot');
-    img.loading = 'lazy';
-    img.alt = shots.length ? g.title + ' screenshot' : 'Screenshot coming soon for ' + g.title;
+    img.loading = 'lazy'; img.decoding = 'async';
+    img.alt = shots.length ? p.main + ' screenshot' : 'Screenshot coming soon for ' + p.main;
     img.src = shots[0] || PLACEHOLDER;
     img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER; };
-    if (shots.length) c.appendChild(img);
-    c.dataset.game = g.id;
+    c.appendChild(img);
 
-    if (shots.length > 1) {
-      var t = el('div', 'thumbs');
-      shots.forEach(function (s, i) {
-        var b = el('button'); b.type = 'button';
-        b.setAttribute('aria-label', 'Show screenshot ' + (i + 1));
-        if (i === 0) b.setAttribute('aria-current', 'true');
-        var im = el('img'); im.src = s; im.alt = ''; im.loading = 'lazy';
-        b.appendChild(im);
-        b.onclick = function () {
-          img.src = s;
-          [].forEach.call(t.children, function (x) { x.removeAttribute('aria-current'); });
-          b.setAttribute('aria-current', 'true');
-        };
-        t.appendChild(b);
-      });
-      c.appendChild(t);
-    }
-
-    var body = el('div', 'body');
-    var h = el('h3');
-    var tb = el('button', 'title-btn', g.title);
-    tb.type = 'button';
-    tb.setAttribute('aria-pressed', 'false');
-    tb.title = 'Click to change the page mood';
-    tb.onclick = function () { select(g, c, tb); };
-    h.appendChild(tb);
-    body.appendChild(h);
+    var body = el('div', 'in');
+    body.appendChild(el('h3', null, p.main));
+    if (p.sub) body.appendChild(el('p', 'sub', p.sub));
 
     var badges = el('div', 'badges');
     badges.appendChild(el('span', 'badge', g.status || 'In the workshop'));
@@ -83,9 +152,9 @@
     var actions = el('div', 'actions');
     var demo = safeUrl(g.demoUrl);
     if (demo) {
-      var a = el('a', 'btn', g.id === 'bred-to-kill' ? 'Play on OpenGame' : 'Play demo');
+      var a = el('a', 'btn', playLabel(g));
       a.href = demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.setAttribute('aria-label', 'Play demo of ' + g.title + ' (opens in a new tab)');
+      a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
       actions.appendChild(a);
     }
     var repo = safeUrl(g.repoUrl);
@@ -95,35 +164,19 @@
       actions.appendChild(r);
     }
     if (actions.children.length) body.appendChild(actions);
-
     c.appendChild(body);
-
-    // Each card sits in its own slot (CSS pushes the block out from the back on hover/focus).
-    var slot = el('div', 'slot');
-    slot.appendChild(c);
-    // Hover (or keyboard focus) previews this game's mood; leaving goes back to the pinned one (or the default).
-    if (g.theme) {
-      themes[g.id] = g.theme;
-      var canHover = window.matchMedia && matchMedia('(hover:hover)').matches;
-      if (canHover) {
-        slot.addEventListener('pointerenter', function () { applyTheme(g.theme); });
-        slot.addEventListener('pointerleave', restore);
-      }
-      slot.addEventListener('focusin', function () { applyTheme(g.theme); });
-      slot.addEventListener('focusout', restore);
-    }
-    return slot;
+    return c;
   }
 
   fetch('games.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
-      root.textContent = '';
-      list.forEach(function (g) { root.appendChild(card(g)); });
-
+      grid.textContent = '';
+      list.forEach(function (g) { grid.appendChild(card(g)); });
+      initFeature(list);
     })
     .catch(function () {
-      root.textContent = '';
-      root.appendChild(el('p', 'note', 'Could not load the games list. If you opened this file directly, serve the folder with a local web server instead.'));
+      grid.textContent = '';
+      grid.appendChild(el('p', 'note', 'Could not load the games list. If you opened this file directly, serve the folder with a local web server instead.'));
     });
 })();

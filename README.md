@@ -37,6 +37,16 @@ Edit **`games.json`** only. Each game is one object:
 - `theme` sets the page colours when the title is clicked: `to` is the gradient colour (it fades from black) and `accent` is the highlight colour.
 - Each game's description is its own text. Keep them separate.
 
+## Featured banner
+
+The big banner at the top rotates through every game that has a `hero` entry in `games.json`:
+
+```json
+"hero": { "image": "images/hero-my-game.webp", "focus": "50% 50%", "kicker": "Optional small label", "blurb": "Optional text (defaults to the description)" }
+```
+
+Use a wide image (about 1280px, WebP). `focus` picks which part of the image stays visible when it is cropped. Games without `hero` simply do not appear in the banner. Optional `playLabel` changes the button text (default "Play demo"), and `theme.accent` sets the colour the page glows while that game is featured.
+
 ## Still to supply for the placeholder games
 
 For **The Veil**, **Quarry Days** and **Timberlane**, fill in: `description`, `screenshots`, `status` (for example "In development", "Playable demo") and `demoUrl` (if there is one). Nothing is invented; empty fields show as "to be added".

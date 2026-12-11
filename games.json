@@ -11,7 +11,14 @@
     },
     "screenshots": [
       "images/bred-to-kill.webp"
-    ]
+    ],
+    "hero": {
+      "image": "images/bred-to-kill.webp",
+      "kicker": "Monster breeding / Arena battles",
+      "blurb": "Breed, engineer, and train unnatural creatures, then put them to the test in brutal arena battles.",
+      "focus": "50% 50%"
+    },
+    "playLabel": "Play game"
   },
   {
     "id": "worth-a-fortune",
@@ -28,7 +35,11 @@
       "to": "#2f8f9d",
       "accent": "#7fd6e0"
     },
-    "jamDeadline": "2026-12-18"
+    "jamDeadline": "2026-12-18",
+    "hero": {
+      "image": "images/hero-worth-a-fortune.webp",
+      "focus": "50% 60%"
+    }
   },
   {
     "id": "the-veil",
@@ -42,6 +53,10 @@
     "theme": {
       "to": "#5a5f68",
       "accent": "#c3c8d0"
+    },
+    "hero": {
+      "image": "images/hero-the-veil.webp",
+      "focus": "50% 30%"
     }
   },
   {
@@ -56,6 +71,10 @@
     "theme": {
       "to": "#c9a227",
       "accent": "#f5d65c"
+    },
+    "hero": {
+      "image": "images/hero-quarry-days.webp",
+      "focus": "50% 62%"
     }
   },
   {
