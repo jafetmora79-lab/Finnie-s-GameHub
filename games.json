@@ -8,7 +8,10 @@
     "theme": {
       "to": "#283729",
       "accent": "#d0e98d"
-    }
+    },
+    "screenshots": [
+      "images/bred-to-kill.webp"
+    ]
   },
   {
     "id": "worth-a-fortune",
@@ -16,7 +19,9 @@
     "status": "Entered in a game jam",
     "jam": "OpenGame Game Jam #1 · deadline 18 Dec 2026",
     "description": "A cosy antique-shop sim. Buy, restore and sell antiques in a snowy mountain town over three weeks, while a mystery around the Harlan estate slowly unfolds.",
-    "screenshots": [],
+    "screenshots": [
+      "images/worth-a-fortune.webp"
+    ],
     "demoUrl": "https://jafetmora79-lab.github.io/Second-Hand/",
     "repoUrl": "https://github.com/jafetmora79-lab/Second-Hand",
     "theme": {
@@ -30,7 +35,9 @@
     "title": "The Veil",
     "status": "Playable demo",
     "description": "A first-person, PS1-style survival-horror game set in the fictional town of Greyhaven. The demo covers the first three chapters: a quiet Friday evening, a last stop in town, and the night the mist arrives.",
-    "screenshots": [],
+    "screenshots": [
+      "images/the-veil.webp"
+    ],
     "demoUrl": "https://jafetmora79-lab.github.io/TheVeil/demo/",
     "theme": {
       "to": "#5a5f68",
@@ -42,7 +49,9 @@
     "title": "Quarry Days",
     "status": "Early prototype",
     "description": "A first-person quarry game. Mine limestone, coal and iron ore, sell what you dig, buy upgrades, and place a crusher to turn limestone into crushed stone.",
-    "screenshots": [],
+    "screenshots": [
+      "images/quarry-days.webp"
+    ],
     "demoUrl": null,
     "theme": {
       "to": "#c9a227",
