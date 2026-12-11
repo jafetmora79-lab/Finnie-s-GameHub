@@ -67,15 +67,7 @@
       cta.appendChild(a);
     }
     var more = el('a', 'more', 'See more →');
-    more.href = '#g-' + g.id;
-    more.onclick = function (e) {
-      var card = document.getElementById('g-' + g.id);
-      if (!card) return;
-      e.preventDefault();
-      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      card.classList.add('flash');
-      setTimeout(function () { card.classList.remove('flash'); }, 1600);
-    };
+    more.href = 'game.html?g=' + encodeURIComponent(g.id);
     cta.appendChild(more);
     c.appendChild(cta);
     s.appendChild(c);
@@ -168,7 +160,11 @@
       r.href = repo; r.target = '_blank'; r.rel = 'noopener noreferrer';
       actions.appendChild(r);
     }
-    if (actions.children.length) body.appendChild(actions);
+    var about = el('a', 'link', 'About →');
+    about.href = 'game.html?g=' + encodeURIComponent(g.id);
+    about.setAttribute('aria-label', 'About ' + p.main);
+    actions.appendChild(about);
+    body.appendChild(actions);
     c.appendChild(body);
     return c;
   }

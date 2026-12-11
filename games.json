@@ -19,7 +19,29 @@
       "focus": "50% 50%"
     },
     "playLabel": "Play game",
-    "jam": "OpenGame Game Jam #2"
+    "jam": "OpenGame Game Jam #2",
+    "about": {
+      "tagline": "Champions are not born. They're bred.",
+      "intro": [
+        "Breed, engineer, and train unnatural creatures, then put them to the test in brutal arena battles.",
+        "The game is set in a pixel-art monster lab."
+      ],
+      "facts": [
+        [
+          "Genre",
+          "Monster breeding / Arena battles"
+        ],
+        [
+          "Art",
+          "Pixel art"
+        ],
+        [
+          "Plays",
+          "In your browser, on OpenGame"
+        ]
+      ],
+      "soon": true
+    }
   },
   {
     "id": "worth-a-fortune",
@@ -39,7 +61,70 @@
       "image": "images/hero-worth-a-fortune.webp",
       "focus": "50% 60%"
     },
-    "playLabel": "Play game"
+    "playLabel": "Play game",
+    "about": {
+      "tagline": "Antique Shop Simulator",
+      "intro": [
+        "A cosy antique-shop sim. Buy, restore and sell antiques in a snowy mountain town over three weeks, while a mystery around the Harlan estate slowly unfolds.",
+        "It is a small 3D game set in winter 1956. Townsfolk and passers-by ring the shop bell; you check them on the porch camera and let them in, then turn what they bring in your hands and decide what it is worth."
+      ],
+      "pointsTitle": "What you do",
+      "points": [
+        "Appraise each piece: hunt for maker's marks, damage and the tells of a fake, and try whether it still works.",
+        "Haggle over the price, then buy it or send it away.",
+        "Clean and repair your stock at the workbench.",
+        "Sell each piece to the right buyer, and have the rent ready every seventh day."
+      ],
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Look about",
+          "Drag with the left button, or WASD / arrows"
+        ],
+        [
+          "Look closer",
+          "Hold Z over what you want to see"
+        ],
+        [
+          "Porch camera / back to the counter",
+          "C / Q"
+        ],
+        [
+          "Walk to the workbench",
+          "E"
+        ],
+        [
+          "Turn a piece",
+          "Hold the left button and drag"
+        ],
+        [
+          "Pause / ledger / music",
+          "Esc / L / M"
+        ]
+      ],
+      "facts": [
+        [
+          "Genre",
+          "Simulation"
+        ],
+        [
+          "Setting",
+          "Winter, 1956"
+        ],
+        [
+          "Length",
+          "Three weeks in the story"
+        ],
+        [
+          "Engine",
+          "Godot 4.3"
+        ],
+        [
+          "Plays",
+          "In your browser, on OpenGame"
+        ]
+      ]
+    }
   },
   {
     "id": "the-veil",
@@ -57,6 +142,39 @@
     "hero": {
       "image": "images/hero-the-veil.webp",
       "focus": "50% 30%"
+    },
+    "about": {
+      "tagline": "Greyhaven · Friday",
+      "intro": [
+        "THE VEIL is a first-person survival-horror game set in Greyhaven, a small fictional American town. It has a deliberately low-poly, pixel-textured look, inspired by retro indie horror.",
+        "It begins as an ordinary Friday evening. Then an ancient, unexplained mist arrives, and the town stops being safe."
+      ],
+      "pointsTitle": "What it's aiming for",
+      "points": [
+        "Normality before terror: the town feels ordinary before anything goes wrong.",
+        "Atmosphere over spectacle: sound, silhouettes and limited visibility do the scaring.",
+        "Survival with agency: scarce resources, exploration and limited combat.",
+        "Human stakes: distinctive survivors, trust, fear and disagreement."
+      ],
+      "progress": "A playable demo covers the first three chapters: a quiet Friday evening, a last stop in town, and the night the mist arrives.",
+      "facts": [
+        [
+          "Genre",
+          "Survival horror"
+        ],
+        [
+          "View",
+          "First person"
+        ],
+        [
+          "Look",
+          "Low-poly, pixel-textured"
+        ],
+        [
+          "Engine",
+          "Godot 4.3"
+        ]
+      ]
     }
   },
   {
@@ -75,6 +193,62 @@
     "hero": {
       "image": "images/hero-quarry-days.webp",
       "focus": "50% 62%"
+    },
+    "about": {
+      "tagline": "Cut the rock. Run the business. Keep the family quarry alive.",
+      "intro": [
+        "Quarry Days is a first-person quarry game. You start with a small quarry pit, an office and a shed, and work your way up one strike of the pickaxe at a time."
+      ],
+      "pointsTitle": "What you do",
+      "points": [
+        "Strike three respawning deposits for limestone, coal and iron ore, and collect the broken pieces.",
+        "Sell what you dig at the selling station.",
+        "Buy upgrades from the upgrade board, including a reinforced pickaxe.",
+        "Buy a crusher, place it where you like, and turn limestone into crushed stone.",
+        "Keep spare material in the storage crate by the shed."
+      ],
+      "controlsTitle": "Controls",
+      "controls": [
+        [
+          "Move / sprint",
+          "WASD / Shift"
+        ],
+        [
+          "Strike a deposit",
+          "Hold left mouse"
+        ],
+        [
+          "Collect or use a station",
+          "E"
+        ],
+        [
+          "Save / load",
+          "F5 / F9"
+        ],
+        [
+          "Pause",
+          "Esc"
+        ]
+      ],
+      "progress": "This is an early Phase 1 prototype: the mining, selling, upgrade and crusher loop works. There are no employees, vehicles or automation yet. One in-game day lasts 48 real minutes.",
+      "facts": [
+        [
+          "Genre",
+          "Quarry management"
+        ],
+        [
+          "View",
+          "First person"
+        ],
+        [
+          "Platform",
+          "Windows (prototype)"
+        ],
+        [
+          "Engine",
+          "Godot 4.3"
+        ]
+      ]
     }
   },
   {
@@ -93,6 +267,11 @@
     "hero": {
       "image": "images/hero-timberlane.webp",
       "focus": "50% 58%"
+    },
+    "about": {
+      "tagline": "A winter on the mountain above Pinecrest.",
+      "intro": [],
+      "soon": true
     }
   }
 ]
