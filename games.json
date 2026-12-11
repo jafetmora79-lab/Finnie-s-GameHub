@@ -30,7 +30,7 @@
     "screenshots": [
       "images/worth-a-fortune.webp"
     ],
-    "demoUrl": "https://jafetmora79-lab.github.io/Second-Hand/",
+    "demoUrl": "https://opengame.io/@Finn/worth-a-fortune-antique-shop-simulator-2",
     "theme": {
       "to": "#2f8f9d",
       "accent": "#7fd6e0"
@@ -38,7 +38,8 @@
     "hero": {
       "image": "images/hero-worth-a-fortune.webp",
       "focus": "50% 60%"
-    }
+    },
+    "playLabel": "Play game"
   },
   {
     "id": "the-veil",
