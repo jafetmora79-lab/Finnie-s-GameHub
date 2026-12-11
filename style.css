@@ -69,6 +69,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .card{--c:var(--periwinkle);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden;
   transition:transform .18s,border-color .2s,box-shadow .2s;scroll-margin-top:20px}
 .card:hover,.card:focus-within,.card.flash{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 28px -12px var(--c)}
+.card.feat{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 12px 30px -14px var(--c)}
 .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0a0c18}
 .in{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px;flex:1}
 .card h3{margin:0;font-size:26px;line-height:1.15}

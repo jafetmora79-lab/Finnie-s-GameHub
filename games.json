@@ -6,8 +6,8 @@
     "description": "Breed a champion for the arena in a pixel-art monster lab.",
     "demoUrl": "https://opengame.io/@Finn/bred-to-kill",
     "theme": {
-      "to": "#283729",
-      "accent": "#d0e98d"
+      "to": "#5a1418",
+      "accent": "#ff5a4f"
     },
     "screenshots": [
       "images/bred-to-kill.webp"
@@ -18,7 +18,8 @@
       "blurb": "Breed, engineer, and train unnatural creatures, then put them to the test in brutal arena battles.",
       "focus": "50% 50%"
     },
-    "playLabel": "Play game"
+    "playLabel": "Play game",
+    "tag": "2nd OpenGame entry"
   },
   {
     "id": "worth-a-fortune",
@@ -30,7 +31,6 @@
       "images/worth-a-fortune.webp"
     ],
     "demoUrl": "https://jafetmora79-lab.github.io/Second-Hand/",
-    "repoUrl": "https://github.com/jafetmora79-lab/Second-Hand",
     "theme": {
       "to": "#2f8f9d",
       "accent": "#7fd6e0"
@@ -80,14 +80,19 @@
   {
     "id": "timberlane",
     "title": "Timberlane",
-    "placeholder": true,
     "status": null,
-    "description": null,
-    "screenshots": [],
+    "description": "A winter on the mountain above Pinecrest.",
+    "screenshots": [
+      "images/timberlane.webp"
+    ],
     "demoUrl": null,
     "theme": {
       "to": "#7b4a26",
       "accent": "#e0a066"
+    },
+    "hero": {
+      "image": "images/hero-timberlane.webp",
+      "focus": "50% 58%"
     }
   }
 ]

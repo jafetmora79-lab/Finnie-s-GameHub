@@ -48,6 +48,7 @@
     var kick = h.kicker || g.status || '';
     var dl = daysLeft(g);
     if (g.jam) kick = g.jam.split(' · ')[0] + (dl != null ? ' · ' + dl + (dl === 1 ? ' day' : ' days') + ' left' : '');
+    if (g.tag) kick = g.tag + (kick ? ' \u00b7 ' + kick : '');
     if (kick) c.appendChild(el('p', 'kick', kick));
     c.appendChild(el('h1', null, p.main));
     if (p.sub) c.appendChild(el('p', 'sub', p.sub));
@@ -126,7 +127,7 @@
   /* ---------- cards ---------- */
   function card(g) {
     var p = parts(g.title);
-    var c = el('article', 'card' + (g.placeholder ? ' placeholder' : ''));
+    var c = el('article', 'card' + (g.placeholder ? ' placeholder' : '') + (g.tag ? ' feat' : ''));
     c.id = 'g-' + g.id;
     c.style.setProperty('--c', accent(g));
 
@@ -144,6 +145,7 @@
 
     var badges = el('div', 'badges');
     badges.appendChild(el('span', 'badge', g.status || 'In the workshop'));
+    if (g.tag) badges.appendChild(el('span', 'badge jam', g.tag));
     if (g.jam) badges.appendChild(el('span', 'badge jam', g.jam));
     body.appendChild(badges);
 
