@@ -168,3 +168,34 @@ h2::after{border-top-width:2px}
 .btn:active{transform:translateY(2px)}
 .btn:active::before{bottom:-2px}
 .cta{gap:16px}.actions{gap:12px}
+
+/* ---------- v3: living nebula sky (CSS only, slow drifting layers) ---------- */
+html{background:linear-gradient(180deg,#000 0%,color-mix(in srgb,var(--to) 30%,#000) 55%,color-mix(in srgb,var(--to) 75%,#000) 100%) fixed}
+body{background:none}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;display:block;will-change:transform}
+.stars{inset:-240px;background:url("images/stars.svg") 0 0/240px 240px}
+.s1{animation:stars1 260s linear infinite}
+.s2{inset:-360px;background-size:360px 360px;opacity:.55;transform:scaleX(-1);animation:stars2 420s linear infinite,twinkle 7s ease-in-out infinite alternate}
+.neb{mix-blend-mode:screen;border-radius:50%}
+.n1{width:150vmax;height:110vmax;left:-55vmax;top:-45vmax;opacity:.55;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--to) 85%,transparent),transparent);animation:drift1 80s ease-in-out infinite alternate}
+.n2{width:120vmax;height:90vmax;right:-45vmax;top:5vmax;opacity:.4;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 70%,transparent),transparent);animation:drift2 110s ease-in-out infinite alternate}
+.n3{width:160vmax;height:100vmax;left:-20vmax;bottom:-65vmax;opacity:.6;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--to) 90%,#fff 10%),transparent);animation:drift3 95s ease-in-out infinite alternate}
+.dust{border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,transparent)}
+.d1{width:95vmax;height:22vmax;left:-10vmax;top:18vh;opacity:.5;animation:wisp1 70s ease-in-out infinite alternate}
+.d2{width:80vmax;height:18vmax;right:-15vmax;top:55vh;opacity:.4;animation:wisp2 90s ease-in-out infinite alternate}
+.d3{width:110vmax;height:26vmax;left:5vmax;bottom:-8vh;opacity:.35;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 35%,transparent),transparent);animation:wisp3 120s ease-in-out infinite alternate}
+@keyframes stars1{to{transform:translate(240px,240px)}}
+@keyframes stars2{to{transform:scaleX(-1) translate(360px,-360px)}}
+@keyframes twinkle{from{opacity:.3}to{opacity:.8}}
+@keyframes drift1{from{transform:translate(0,0) rotate(0deg) scale(1)}to{transform:translate(14vmax,10vmax) rotate(18deg) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) rotate(0deg) scale(1)}to{transform:translate(-16vmax,8vmax) rotate(-22deg) scale(1.2)}}
+@keyframes drift3{from{transform:translate(0,0) rotate(0deg) scale(1.05)}to{transform:translate(18vmax,-10vmax) rotate(14deg) scale(.9)}}
+@keyframes wisp1{from{transform:translate(0,0) rotate(-12deg)}to{transform:translate(40vmax,6vmax) rotate(8deg)}}
+@keyframes wisp2{from{transform:translate(0,0) rotate(10deg)}to{transform:translate(-35vmax,-8vmax) rotate(-10deg)}}
+@keyframes wisp3{from{transform:translate(0,0) rotate(4deg)}to{transform:translate(-30vmax,-6vmax) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.sky i{animation:none!important}}

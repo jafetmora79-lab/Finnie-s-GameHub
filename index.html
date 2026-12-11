@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="sky" aria-hidden="true"><i class="stars s1"></i><i class="stars s2"></i><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="dust d1"></i><i class="dust d2"></i><i class="dust d3"></i></div>
   <header class="nav">
     <a class="brand" href="#top" aria-label="Finnie's GameHub, top of page">
       <svg class="pad" viewBox="0 0 16 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 3h14v5H1zM0 4h1v3H0zM15 4h1v3h-1zM2 8h3v1H2zM11 8h3v1h-3z"/><path fill="#000" opacity=".75" d="M5 4h1v3H5zM4 5h3v1H4zM10 4h1v1h-1zM12 5h1v1h-1z"/></svg>
@@ -31,7 +32,7 @@
 
     <section id="games" aria-labelledby="games-h">
       <h2 id="games-h">Games</h2>
-      <p class="hint">Click a game's name to change the mood. Click again to go back.</p>
+      <p class="hint">Hover a game to preview its mood. Click its name to keep it, click again to go back.</p>
       <div id="games-grid" class="grid" aria-live="polite"><p class="note">Loading games...</p></div>
       <noscript><p class="note">This page needs JavaScript to list the games.</p></noscript>
     </section>

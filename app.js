@@ -12,6 +12,7 @@
 
   var DEFAULT = { to: '#0b3d91', accent: '#6ea8ff' };
   var current = null;
+  var themes = {};
   var meta = document.querySelector('meta[name="theme-color"]');
 
   function applyTheme(t) {
@@ -20,6 +21,7 @@
     r.setProperty('--accent', t.accent || DEFAULT.accent);
     if (meta) meta.setAttribute('content', '#000000');
   }
+  function restore() { applyTheme(current && themes[current] ? themes[current] : DEFAULT); }
   function select(g, cardEl, btn) {
     [].forEach.call(document.querySelectorAll('.card.active'), function (c) { c.classList.remove('active'); });
     [].forEach.call(document.querySelectorAll('.title-btn'), function (b) { b.setAttribute('aria-pressed', 'false'); });
@@ -99,6 +101,17 @@
     // Each card sits in its own slot (CSS pushes the block out from the back on hover/focus).
     var slot = el('div', 'slot');
     slot.appendChild(c);
+    // Hover (or keyboard focus) previews this game's mood; leaving goes back to the pinned one (or the default).
+    if (g.theme) {
+      themes[g.id] = g.theme;
+      var canHover = window.matchMedia && matchMedia('(hover:hover)').matches;
+      if (canHover) {
+        slot.addEventListener('pointerenter', function () { applyTheme(g.theme); });
+        slot.addEventListener('pointerleave', restore);
+      }
+      slot.addEventListener('focusin', function () { applyTheme(g.theme); });
+      slot.addEventListener('focusout', restore);
+    }
     return slot;
   }
 
