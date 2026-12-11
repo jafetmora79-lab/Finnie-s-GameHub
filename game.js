@@ -82,7 +82,9 @@
       var k = section(a.controlsTitle || 'Controls');
       var grid = el('dl', 'keys');
       a.controls.forEach(function (row) { grid.appendChild(el('dt', null, row[0])); grid.appendChild(el('dd', null, row[1])); });
-      k.appendChild(grid); main.appendChild(k);
+      k.appendChild(grid);
+      if (a.controlsNote) k.appendChild(el('p', 'soon', a.controlsNote));
+      main.appendChild(k);
     }
     if (a.progress) {
       var pr = section("Where it's at");

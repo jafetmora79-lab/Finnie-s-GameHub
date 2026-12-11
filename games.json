@@ -23,24 +23,78 @@
     "about": {
       "tagline": "Champions are not born. They're bred.",
       "intro": [
-        "Breed, engineer, and train unnatural creatures, then put them to the test in brutal arena battles.",
-        "The game is set in a pixel-art monster lab."
+        "A creature fighting game with a breeding lab behind it. Voss Biotech has cut your funding, but you still have Specimen 007, an organism that can adapt beyond its own biology.",
+        "You raise it in a rundown lab, send a drone into dangerous areas to salvage tissue, and enter it in the Pit Championship. What you feed it and how you build it decides what it becomes."
       ],
       "facts": [
         [
           "Genre",
-          "Monster breeding / Arena battles"
+          "Fighting, with creature breeding"
         ],
         [
-          "Art",
-          "Pixel art"
+          "Setting",
+          "A ruined biotech lab and the Pit arena"
+        ],
+        [
+          "Length",
+          "A championship campaign with an ending for each lineage, plus a true ending"
+        ],
+        [
+          "Engine",
+          "Custom HTML5 canvas, no engine"
         ],
         [
           "Plays",
-          "In your browser, on OpenGame"
+          "In your browser, with keyboard and mouse or touch"
         ]
       ],
-      "soon": true
+      "pointsTitle": "What you do",
+      "points": [
+        "Send your drone through three floors, collect biological material, and get past the Frostback, the Brood Mother and the Warden.",
+        "Feed your specimen, splice its genes with well-timed hits, and evolve it.",
+        "Choose its lineage: Juggernaut, Devourer or Nightmare.",
+        "Fight rival champions for prize money, then spend it on your lab, your drone and your creature."
+      ],
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Use lab equipment and menus",
+          "Mouse click"
+        ],
+        [
+          "Move / jump / crouch",
+          "A D / W / S"
+        ],
+        [
+          "Regular / high / low strike",
+          "J / K / L"
+        ],
+        [
+          "Block (crouch to block low)",
+          "Space (S + Space)"
+        ],
+        [
+          "Special attacks (later forms)",
+          "U / I"
+        ],
+        [
+          "Drone: move",
+          "WASD or arrow keys"
+        ],
+        [
+          "Drone: harvest and extract",
+          "E"
+        ],
+        [
+          "Drone: pulse / lure",
+          "Space / F"
+        ],
+        [
+          "Pause",
+          "Esc"
+        ]
+      ],
+      "controlsNote": "Fight keys can be changed in the game's Controls menu."
     }
   },
   {
@@ -206,29 +260,6 @@
         "Buy upgrades from the upgrade board, including a reinforced pickaxe.",
         "Buy a crusher, place it where you like, and turn limestone into crushed stone.",
         "Keep spare material in the storage crate by the shed."
-      ],
-      "controlsTitle": "Controls",
-      "controls": [
-        [
-          "Move / sprint",
-          "WASD / Shift"
-        ],
-        [
-          "Strike a deposit",
-          "Hold left mouse"
-        ],
-        [
-          "Collect or use a station",
-          "E"
-        ],
-        [
-          "Save / load",
-          "F5 / F9"
-        ],
-        [
-          "Pause",
-          "Esc"
-        ]
       ],
       "progress": "This is an early Phase 1 prototype: the mining, selling, upgrade and crusher loop works. There are no employees, vehicles or automation yet. One in-game day lasts 48 real minutes.",
       "facts": [
