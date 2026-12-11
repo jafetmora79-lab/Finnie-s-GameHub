@@ -66,3 +66,7 @@ Page text uses `fonts/VeilPixel.ttf`, the pixel font from The Veil and Worth a F
 ## About the jam entry
 
 The hub only *links* to the Worth a Fortune demo and repo; it does not embed, modify or depend on that project.
+
+## Updating the code
+
+GitHub Pages lets browsers cache `style.css` and `app.js` for a few minutes. If you change either file, bump the `?v=` number on its line in `index.html` (for example `style.css?v=2`) so visitors get the new version straight away. Editing only `games.json` or images needs no bump.
