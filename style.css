@@ -135,3 +135,36 @@ footer p{margin:.2rem 0}
 .cta{gap:22px}.actions{gap:18px;padding:.6rem 0 .4rem}
 .slot{display:flex}.slot .card{flex:1;min-width:0}
 .slot{margin-bottom:6px}
+
+/* ---------- v2: stronger mood, thinner pixels (2px unit) ---------- */
+body{background:url("images/stars.svg") 0 0/240px 240px,
+  linear-gradient(180deg,#000 0%,color-mix(in srgb,var(--to) 40%,#000) 50%,var(--to) 100%) fixed}
+.panel{border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.55);background:color-mix(in srgb,var(--to) 14%,rgba(2,4,10,.7))}
+h2::after{border-top-width:2px}
+.title-btn{border-bottom-width:2px}
+.hero h1{text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+.slot{--d:6px;border-width:2px;background:color-mix(in srgb,var(--to) 10%,#010204);
+  box-shadow:inset 3px 3px 0 rgba(0,0,0,.85),inset -2px -2px 0 rgba(255,255,255,.05);
+  --ext:1px 1px 0 var(--side),2px 2px 0 var(--side),3px 3px 0 var(--side),4px 4px 0 var(--side),5px 5px 0 var(--side),6px 6px 0 #000}
+.card{border-width:2px;background:color-mix(in srgb,var(--to) 22%,#05070c)}
+.card.placeholder{outline-width:2px;outline-offset:-8px;background:color-mix(in srgb,var(--to) 22%,#05070c)}
+.shot{border-bottom-width:2px;background:color-mix(in srgb,var(--to) 30%,#05070c)}
+.thumbs{border-bottom-width:2px}
+.slot:focus-within .card,.slot.is-out .card{box-shadow:var(--ext)}
+@media (hover:hover){.slot:hover .card{box-shadow:var(--ext)}}
+.btn{--pxr:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px),0 4px,2px 4px,2px 2px,4px 2px);
+  padding:.55rem 1.4rem;margin:6px 6px 9px}
+.btn::before{left:-2px;right:-2px;top:-2px;bottom:-4px}
+.btn::after{background:
+  linear-gradient(#fff,#fff) 8px 3px/8px 2px no-repeat,
+  linear-gradient(#fff,#fff) 20px 3px/2px 2px no-repeat,
+  linear-gradient(transparent calc(100% - 3px),rgba(0,0,0,.25) 0),
+  var(--accent)}
+.btn.ghost::after{background:
+  linear-gradient(#fff,#fff) 8px 3px/8px 2px no-repeat,
+  linear-gradient(#fff,#fff) 20px 3px/2px 2px no-repeat,
+  linear-gradient(transparent calc(100% - 3px),rgba(0,0,0,.35) 0),
+  #1b2547}
+.btn:active{transform:translateY(2px)}
+.btn:active::before{bottom:-2px}
+.cta{gap:16px}.actions{gap:12px}
