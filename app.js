@@ -42,7 +42,8 @@
     img.alt = shots.length ? g.title + ' screenshot' : 'Screenshot coming soon for ' + g.title;
     img.src = shots[0] || PLACEHOLDER;
     img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER; };
-    c.appendChild(img);
+    if (shots.length) c.appendChild(img);
+    c.dataset.game = g.id;
 
     if (shots.length > 1) {
       var t = el('div', 'thumbs');
@@ -73,17 +74,16 @@
     body.appendChild(h);
 
     var badges = el('div', 'badges');
-    badges.appendChild(g.status ? el('span', 'badge', g.status) : el('span', 'badge todo', 'Status: to be added'));
+    badges.appendChild(el('span', 'badge', g.status || 'In the workshop'));
     if (g.jam) badges.appendChild(el('span', 'badge jam', g.jam));
     body.appendChild(badges);
 
-    body.appendChild(g.description ? el('p', 'desc', g.description)
-      : el('p', 'desc todo-text', 'Description to be added.'));
+    if (g.description) body.appendChild(el('p', 'desc', g.description));
 
     var actions = el('div', 'actions');
     var demo = safeUrl(g.demoUrl);
     if (demo) {
-      var a = el('a', 'btn', 'Play demo');
+      var a = el('a', 'btn', g.id === 'bred-to-kill' ? 'Play on OpenGame' : 'Play demo');
       a.href = demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', 'Play demo of ' + g.title + ' (opens in a new tab)');
       actions.appendChild(a);
@@ -115,28 +115,12 @@
     return slot;
   }
 
-  // Link to the jam entry from the hero. It only links out; nothing is embedded.
-  function jamBanner(list) {
-    var g = list.filter(function (x) { return x.jam && safeUrl(x.demoUrl); })[0];
-    if (!g) return;
-    var cta = document.getElementById('jam-cta'), note = document.getElementById('jam-note');
-    cta.textContent = 'Play ' + g.title.split(':')[0];
-    cta.href = safeUrl(g.demoUrl); cta.target = '_blank'; cta.rel = 'noopener noreferrer';
-    cta.hidden = false;
-    var text = g.jam;
-    if (g.jamDeadline) {
-      var days = Math.ceil((new Date(g.jamDeadline + 'T23:59:59') - new Date()) / 86400000);
-      if (days >= 0) text = g.jam.split(' · ')[0] + ': ' + (days === 0 ? 'last day!' : days + (days === 1 ? ' day' : ' days') + ' left');
-    }
-    note.textContent = text; note.hidden = false;
-  }
-
   fetch('games.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
       root.textContent = '';
       list.forEach(function (g) { root.appendChild(card(g)); });
-      jamBanner(list);
+
     })
     .catch(function () {
       root.textContent = '';
