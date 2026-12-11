@@ -1,5 +1,16 @@
 [
   {
+    "id": "bred-to-kill",
+    "title": "Bred to Kill",
+    "status": "Play on OpenGame",
+    "description": "Breed a champion for the arena in a pixel-art monster lab.",
+    "demoUrl": "https://opengame.io/@Finn/bred-to-kill",
+    "theme": {
+      "to": "#283729",
+      "accent": "#d0e98d"
+    }
+  },
+  {
     "id": "worth-a-fortune",
     "title": "Worth a Fortune: Antique Shop Simulator",
     "status": "Entered in a game jam",
