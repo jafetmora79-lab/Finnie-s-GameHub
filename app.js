@@ -66,7 +66,7 @@
     var cta = el('div', 'cta');
     var demo = safeUrl(g.demoUrl);
     if (demo) {
-      var a = el('a', 'play', playLabel(g));
+      var a = el('a', 'play' + (g.jam ? ' open' : ''), playLabel(g));
       a.href = demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
       cta.appendChild(a);
@@ -154,7 +154,7 @@
     var actions = el('div', 'actions');
     var demo = safeUrl(g.demoUrl);
     if (demo) {
-      var a = el('a', 'btn', playLabel(g));
+      var a = el('a', 'btn' + (g.jam ? ' open' : ''), playLabel(g));
       a.href = demo; a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
       actions.appendChild(a);

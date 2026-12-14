@@ -153,3 +153,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   color:#fff;padding:.05rem .6rem;font-size:15px;text-shadow:0 1px 0 rgba(0,0,0,.45)}
 .play:hover,.btn:hover{filter:brightness(1.12) drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 .play:active,.btn:active{transform:translateY(2px);filter:brightness(.95) drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+
+/* jam entries: green "Open Game" plate with the external-link icon */
+.play.open,.btn.open{border-image-source:url(images/btn-green.png);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.play.open::before,.btn.open::before{width:1.1em;height:1.1em;border:0;
+  background:url(images/icons/external-white.png) center/contain no-repeat}

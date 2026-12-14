@@ -55,7 +55,7 @@
     var cta = el('div', 'cta');
     var demo = safeUrl(g.demoUrl);
     if (demo) {
-      var play = el('a', 'play', g.playLabel || 'Play demo');
+      var play = el('a', 'play' + (g.jam ? ' open' : ''), g.playLabel || 'Play demo');
       play.href = demo; play.target = '_blank'; play.rel = 'noopener noreferrer';
       play.setAttribute('aria-label', (g.playLabel || 'Play demo') + ': ' + p.main + ' (opens in a new tab)');
       cta.appendChild(play);
@@ -111,7 +111,7 @@
     (a.facts || []).forEach(function (f) { row(f[0], f[1]); });
     side.appendChild(dl);
     if (demo) {
-      var b = el('a', 'btn', g.playLabel || 'Play demo');
+      var b = el('a', 'btn' + (g.jam ? ' open' : ''), g.playLabel || 'Play demo');
       b.href = demo; b.target = '_blank'; b.rel = 'noopener noreferrer';
       side.appendChild(b);
     }
