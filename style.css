@@ -160,8 +160,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   background:url(images/icons/external-white.png) center/contain no-repeat}
 
 /* FEATURED ribbon on the home banner */
-.ribbon{position:absolute;top:12px;left:12px;z-index:3;width:150px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
-@media (max-width:560px){.ribbon{width:116px;top:8px;left:8px}}
+.ribbon{position:absolute;top:12px;right:12px;z-index:3;width:150px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+@media (max-width:560px){.ribbon{width:116px;top:8px;right:8px}}
 
 /* sheet artwork: logo mountains, cabin scene, gold divider */
 .brand .logo{width:54px;height:auto;image-rendering:auto}
