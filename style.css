@@ -143,3 +143,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .badge .ic{width:14px;height:14px;margin:-2px 5px 0 -3px;vertical-align:middle}
 .link{display:inline-flex;align-items:center;gap:6px}
 .link .ic{width:16px;height:16px}
+
+/* ---------- sheet-styled Play buttons (9-slice plates in images/) ---------- */
+.play,.btn{border:14px solid transparent;border-radius:0;background:none;
+  border-image-slice:38 fill;border-image-repeat:stretch;border-image-width:14px;
+  padding:.1rem .8rem;line-height:1.3;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.play{border-image-source:url(images/btn-gold.png);color:#2a1805;font-size:19px}
+.btn{border-image-source:url(images/btn-purple.png);border-width:12px;border-image-width:12px;
+  color:#fff;padding:.05rem .6rem;font-size:15px;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.play:hover,.btn:hover{filter:brightness(1.12) drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.play:active,.btn:active{transform:translateY(2px);filter:brightness(.95) drop-shadow(0 1px 0 rgba(0,0,0,.35))}
