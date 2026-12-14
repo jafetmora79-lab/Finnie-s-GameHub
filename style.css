@@ -158,3 +158,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .play.open,.btn.open{border-image-source:url(images/btn-green.png);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.5)}
 .play.open::before,.btn.open::before{width:1.1em;height:1.1em;border:0;
   background:url(images/icons/external-white.png) center/contain no-repeat}
+
+/* FEATURED ribbon on the home banner */
+.ribbon{position:absolute;top:12px;left:12px;z-index:3;width:150px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+@media (max-width:560px){.ribbon{width:116px;top:8px;left:8px}}
