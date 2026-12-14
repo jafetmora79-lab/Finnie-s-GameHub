@@ -13,9 +13,16 @@
     var i = title.indexOf(':');
     return i < 0 ? { main: title, sub: '' } : { main: title.slice(0, i), sub: title.slice(i + 1).trim() };
   }
-  function section(title) {
+  function icon(name) {
+    var i = el('img', 'ic');
+    i.src = 'images/icons/' + name + '.png'; i.alt = ''; i.setAttribute('aria-hidden', 'true');
+    return i;
+  }
+  function section(title, ic) {
     var s = el('section', 'gsec');
-    s.appendChild(el('h2', 'h2', null)).appendChild(el('span', null, title));
+    var h = s.appendChild(el('h2', 'h2', null));
+    if (ic) h.appendChild(icon(ic));
+    h.appendChild(el('span', null, title));
     return s;
   }
 
@@ -64,7 +71,7 @@
     var body = el('div', 'gbody');
     var main = el('div', 'gmain');
 
-    var about = section('About the game');
+    var about = section('About the game', 'book');
     var intro = (a.intro || []).filter(Boolean);
     if (a.tagline && a.tagline !== sub) about.appendChild(el('p', 'lede', a.tagline));
     if (intro.length) intro.forEach(function (t) { about.appendChild(el('p', null, t)); });
@@ -73,13 +80,13 @@
     main.appendChild(about);
 
     if (a.points && a.points.length) {
-      var s = section(a.pointsTitle || 'What you do');
+      var s = section(a.pointsTitle || 'What you do', 'star');
       var ul = el('ul', 'plist');
       a.points.forEach(function (t) { ul.appendChild(el('li', null, t)); });
       s.appendChild(ul); main.appendChild(s);
     }
     if (a.controls && a.controls.length) {
-      var k = section(a.controlsTitle || 'Controls');
+      var k = section(a.controlsTitle || 'Controls', 'gamepad');
       var grid = el('dl', 'keys');
       a.controls.forEach(function (row) { grid.appendChild(el('dt', null, row[0])); grid.appendChild(el('dd', null, row[1])); });
       k.appendChild(grid);
@@ -87,14 +94,16 @@
       main.appendChild(k);
     }
     if (a.progress) {
-      var pr = section("Where it's at");
+      var pr = section("Where it's at", 'flask');
       pr.appendChild(el('p', null, a.progress)); main.appendChild(pr);
     }
     body.appendChild(main);
 
     /* sidebar */
     var side = el('aside', 'facts');
-    side.appendChild(el('h2', 'ftitle', 'Game info'));
+    var ft = el('h2', 'ftitle', 'Game info');
+    ft.insertBefore(icon('info'), ft.firstChild);
+    side.appendChild(ft);
     var dl = el('dl');
     function row(k, v) { dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
     row('Status', g.status || 'In the workshop');

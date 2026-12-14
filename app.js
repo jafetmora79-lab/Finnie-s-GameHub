@@ -24,6 +24,11 @@
     var d = Math.ceil((new Date(g.jamDeadline + 'T23:59:59') - new Date()) / 86400000);
     return d >= 0 ? d : null;
   }
+  function icon(name) {
+    var i = el('img', 'ic');
+    i.src = 'images/icons/' + name + '.png'; i.alt = ''; i.setAttribute('aria-hidden', 'true');
+    return i;
+  }
   function playLabel(g) { return g.playLabel || 'Play demo'; }
 
   /* ---------- featured banner (rotates) ---------- */
@@ -140,8 +145,8 @@
 
     var badges = el('div', 'badges');
     badges.appendChild(el('span', 'badge', g.status || 'In the workshop'));
-    if (g.tag) badges.appendChild(el('span', 'badge jam', g.tag));
-    if (g.jam) badges.appendChild(el('span', 'badge jam', g.jam));
+    if (g.tag) { var tb = el('span', 'badge jam', g.tag); tb.insertBefore(icon('tag'), tb.firstChild); badges.appendChild(tb); }
+    if (g.jam) { var jb = el('span', 'badge jam', g.jam); jb.insertBefore(icon('trophy'), jb.firstChild); badges.appendChild(jb); }
     body.appendChild(badges);
 
     if (g.description) body.appendChild(el('p', 'desc', g.description));
@@ -157,10 +162,12 @@
     var repo = safeUrl(g.repoUrl);
     if (repo) {
       var r = el('a', 'link', 'Source');
+      r.insertBefore(icon('wrench'), r.firstChild);
       r.href = repo; r.target = '_blank'; r.rel = 'noopener noreferrer';
       actions.appendChild(r);
     }
-    var about = el('a', 'link', 'About →');
+    var about = el('a', 'link', 'About');
+    about.insertBefore(icon('book'), about.firstChild);
     about.href = 'game.html?g=' + encodeURIComponent(g.id);
     about.setAttribute('aria-label', 'About ' + p.main);
     actions.appendChild(about);

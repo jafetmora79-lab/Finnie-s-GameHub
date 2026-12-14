@@ -133,3 +133,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .foot{padding:20px 0 40px;font-weight:600}
 @media (max-width:820px){.gbody{grid-template-columns:1fr}.facts{position:static}}
 .keys + .soon{margin-top:12px}
+
+/* ---------- pixel icons (images/icons) ---------- */
+.ic{display:inline-block;width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;object-fit:contain}
+.top nav a{display:inline-flex;align-items:center;gap:8px}
+.top nav .ic{width:20px;height:20px;vertical-align:0}
+.h2 .ic,.ftitle .ic{width:30px;height:30px;vertical-align:-.25em}
+.ftitle{display:flex;align-items:center;gap:10px}
+.badge .ic{width:14px;height:14px;margin:-2px 5px 0 -3px;vertical-align:middle}
+.link{display:inline-flex;align-items:center;gap:6px}
+.link .ic{width:16px;height:16px}
