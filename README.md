@@ -36,6 +36,16 @@ Edit **`games.json`** only. Each game is one object:
 - `theme.accent` sets the colour of the card's glow and the page glow while the game is in the banner.
 - Each game's description is its own text. Keep them separate.
 
+## Trailer
+
+A game can have a trailer on its own page. Put the file in `videos/` (MP4, H.264, under 100 MB, ideally about 20 MB) and add:
+
+```json
+"video": { "src": "videos/my-game.mp4", "poster": "images/trailer-my-game.webp", "length": "40 seconds" }
+```
+
+The banner link then says "Watch trailer". The video only downloads when someone presses play.
+
 ## Featured banner
 
 The big banner at the top rotates through every game that has a `hero` entry in `games.json`:

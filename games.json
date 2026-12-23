@@ -1,5 +1,100 @@
 [
   {
+    "id": "modelkit-paradise",
+    "title": "ModelKit Paradise",
+    "status": "Playable demo",
+    "description": "A cosy model kit builder. Open the box, cut the parts from their runners, snap them together, paint your mech and put it on display.",
+    "screenshots": [
+      "images/modelkit-paradise.webp"
+    ],
+    "demoUrl": "https://jafetmora79-lab.github.io/ModelKit-Paradise/demo/",
+    "theme": {
+      "to": "#8a2f12",
+      "accent": "#ff9a3d"
+    },
+    "hero": {
+      "image": "images/hero-modelkit-paradise.webp",
+      "focus": "60% 50%",
+      "kicker": "Build. Paint. Display.",
+      "blurb": "Open the box, cut the parts from their runners, snap them together and paint your own mech. The free demo has a tutorial and three kits."
+    },
+    "video": {
+      "src": "videos/modelkit-paradise.mp4",
+      "poster": "images/trailer-modelkit-paradise.webp",
+      "length": "40 seconds"
+    },
+    "about": {
+      "tagline": "Build. Paint. Display.",
+      "intro": [
+        "ModelKit Paradise is a calm game about building model kits by hand. Every kit starts as a sealed box on your workbench, with bags, runners and a booklet inside, and ends as a posable model in your cabinet.",
+        "The kits are original mechs: beasts, dinosaurs, humanoid frames and small chibi versions. Between builds you take orders, shop for new kits on your computer and share the room with a cat."
+      ],
+      "pointsTitle": "What you do",
+      "points": [
+        "Unwrap the box, tear the bags and follow the printed booklet.",
+        "Cut each part from its runner and snap it into place.",
+        "Spray the model at the painting station, one colour at a time.",
+        "Pose it, light it and take its picture in the photo booth.",
+        "Fill your cabinet, take orders and buy the next kit."
+      ],
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Cut, pick up and place parts",
+          "Left mouse button"
+        ],
+        [
+          "Turn the part or the view",
+          "Right-drag"
+        ],
+        [
+          "Zoom",
+          "Mouse wheel"
+        ],
+        [
+          "Roll a part",
+          "Q / E"
+        ],
+        [
+          "Turn a part the right way for you",
+          "R"
+        ],
+        [
+          "Show where a part goes",
+          "H"
+        ],
+        [
+          "Pause",
+          "Esc"
+        ]
+      ],
+      "controlsNote": "The tutorial walks you through all of this on the first kit.",
+      "progress": "The demo is free and runs in your browser. It has the full tutorial and three kits: the Wolf, Chibi Phantom and Eclipse, in their original colours. The full game has 26 kits and lets you paint them any way you like.",
+      "facts": [
+        [
+          "Genre",
+          "Cosy building sim"
+        ],
+        [
+          "View",
+          "First person, at the workbench"
+        ],
+        [
+          "Demo",
+          "Tutorial and three kits"
+        ],
+        [
+          "Engine",
+          "Godot 4.5"
+        ],
+        [
+          "Plays",
+          "In your browser, on a computer with a mouse"
+        ]
+      ]
+    }
+  },
+  {
     "id": "bred-to-kill",
     "title": "Bred to Kill",
     "status": "Entered in a game jam",

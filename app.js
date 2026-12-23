@@ -71,8 +71,9 @@
       a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
       cta.appendChild(a);
     }
-    var more = el('a', 'more', 'See more →');
-    more.href = 'game.html?g=' + encodeURIComponent(g.id);
+    var hasVideo = g.video && g.video.src;
+    var more = el('a', 'more', hasVideo ? 'Watch trailer →' : 'See more →');
+    more.href = 'game.html?g=' + encodeURIComponent(g.id) + (hasVideo ? '#trailer' : '');
     cta.appendChild(more);
     c.appendChild(cta);
     s.appendChild(c);

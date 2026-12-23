@@ -67,6 +67,20 @@
     var slides = el('div', 'slides'); slides.appendChild(slide); feature.appendChild(slides);
     root.appendChild(feature);
 
+    /* trailer (nothing downloads until it is played) */
+    if (g.video && g.video.src) {
+      var t = section('Trailer', 'monitor');
+      t.id = 'trailer';
+      var v = el('video', 'trailer');
+      v.controls = true; v.preload = 'none'; v.playsInline = true;
+      if (g.video.poster) v.poster = g.video.poster;
+      v.setAttribute('aria-label', p.main + ' trailer' + (g.video.length ? ', ' + g.video.length : ''));
+      v.src = g.video.src;
+      t.appendChild(v);
+      root.appendChild(t);
+      if (location.hash === '#trailer') t.scrollIntoView();
+    }
+
     /* body */
     var body = el('div', 'gbody');
     var main = el('div', 'gmain');
