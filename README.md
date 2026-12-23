@@ -36,6 +36,14 @@ Edit **`games.json`** only. Each game is one object:
 - `theme.accent` sets the colour of the card's glow and the page glow while the game is in the banner.
 - Each game's description is its own text. Keep them separate.
 
+## Download link
+
+Optional, for a version people can download (link to a GitHub release; files over 100 MB cannot go in this repo):
+
+```json
+"download": { "url": "https://github.com/.../my-game.zip", "label": "Download for Windows", "size": "160 MB", "note": "How to start it." }
+```
+
 ## Trailer
 
 A game can have a trailer on its own page. Put the file in `videos/` (MP4, H.264, under 100 MB, ideally about 20 MB) and add:

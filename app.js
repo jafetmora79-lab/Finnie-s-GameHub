@@ -160,6 +160,14 @@
       a.setAttribute('aria-label', playLabel(g) + ': ' + p.main + ' (opens in a new tab)');
       actions.appendChild(a);
     }
+    var dl = g.download && safeUrl(g.download.url);
+    if (dl) {
+      var w = el('a', 'link', 'Windows');
+      w.insertBefore(icon('download'), w.firstChild);
+      w.href = dl;
+      w.setAttribute('aria-label', (g.download.label || 'Download') + ': ' + p.main + (g.download.size ? ' (' + g.download.size + ')' : ''));
+      actions.appendChild(w);
+    }
     var repo = safeUrl(g.repoUrl);
     if (repo) {
       var r = el('a', 'link', 'Source');

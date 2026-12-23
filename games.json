@@ -8,6 +8,12 @@
       "images/modelkit-paradise.webp"
     ],
     "demoUrl": "https://jafetmora79-lab.github.io/ModelKit-Paradise/demo/",
+    "download": {
+      "url": "https://github.com/jafetmora79-lab/ModelKit-Paradise/releases/download/demo-windows/ModelKitParadise-Demo-Windows.zip",
+      "label": "Download for Windows",
+      "size": "160 MB",
+      "note": "Unzip everything into one folder, then start ModelKitParadiseDemo.exe."
+    },
     "theme": {
       "to": "#8a2f12",
       "accent": "#ff9a3d"
@@ -69,7 +75,7 @@
         ]
       ],
       "controlsNote": "The tutorial walks you through all of this on the first kit.",
-      "progress": "The demo is free and runs in your browser. It has the full tutorial and three kits: the Wolf, Chibi Phantom and Eclipse, in their original colours. The full game has 26 kits and lets you paint them any way you like.",
+      "progress": "The demo is free. Play it in your browser or download it for Windows. It has the full tutorial and three kits: the Wolf, Chibi Phantom and Eclipse, in their original colours. The full game has 26 kits and lets you paint them any way you like.",
       "facts": [
         [
           "Genre",
@@ -89,7 +95,7 @@
         ],
         [
           "Plays",
-          "In your browser, on a computer with a mouse"
+          "In your browser or on Windows, with a mouse"
         ]
       ]
     }

@@ -18,6 +18,12 @@
     i.src = 'images/icons/' + name + '.png'; i.alt = ''; i.setAttribute('aria-hidden', 'true');
     return i;
   }
+  function downloadLink(d) {
+    var a = el('a', 'link dl', (d.label || 'Download') + (d.size ? ' (' + d.size + ')' : ''));
+    a.insertBefore(icon('download'), a.firstChild);
+    a.href = d.url;
+    return a;
+  }
   function section(title, ic) {
     var s = el('section', 'gsec');
     var h = s.appendChild(el('h2', 'h2', null));
@@ -62,6 +68,8 @@
     } else {
       cta.appendChild(el('p', 'blurb', 'No play link yet.'));
     }
+    var dl = g.download && safeUrl(g.download.url);
+    if (dl) cta.appendChild(downloadLink(g.download));
     c.appendChild(cta);
     slide.appendChild(c);
     var slides = el('div', 'slides'); slides.appendChild(slide); feature.appendChild(slides);
@@ -128,6 +136,10 @@
       var b = el('a', 'btn' + (g.jam ? ' open' : ''), g.playLabel || 'Play demo');
       b.href = demo; b.target = '_blank'; b.rel = 'noopener noreferrer';
       side.appendChild(b);
+    }
+    if (dl) {
+      var dp = el('p', 'dlrow'); dp.appendChild(downloadLink(g.download)); side.appendChild(dp);
+      if (g.download.note) side.appendChild(el('p', 'dlnote', g.download.note));
     }
     body.appendChild(side);
     root.appendChild(body);
