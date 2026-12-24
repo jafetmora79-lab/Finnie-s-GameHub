@@ -7,7 +7,8 @@
     "demoUrl": "https://opengame.io/@Finn/bred-to-kill",
     "theme": {
       "to": "#5a1418",
-      "accent": "#ff5a4f"
+      "accent": "#ff5a4f",
+      "fx": "embers"
     },
     "screenshots": [
       "images/bred-to-kill.webp"
@@ -109,7 +110,8 @@
     "demoUrl": "https://opengame.io/@Finn/worth-a-fortune-antique-shop-simulator-2",
     "theme": {
       "to": "#2f8f9d",
-      "accent": "#7fd6e0"
+      "accent": "#7fd6e0",
+      "fx": "snow"
     },
     "hero": {
       "image": "images/hero-worth-a-fortune.webp",
@@ -191,7 +193,8 @@
     "demoUrl": "https://jafetmora79-lab.github.io/TheVeil/demo/",
     "theme": {
       "to": "#5a5f68",
-      "accent": "#c3c8d0"
+      "accent": "#c3c8d0",
+      "fx": "mist"
     },
     "hero": {
       "image": "images/hero-the-veil.webp",
@@ -242,7 +245,8 @@
     "demoUrl": null,
     "theme": {
       "to": "#c9a227",
-      "accent": "#f5d65c"
+      "accent": "#f5d65c",
+      "fx": "dust"
     },
     "hero": {
       "image": "images/hero-quarry-days.webp",
@@ -293,7 +297,8 @@
     "demoUrl": null,
     "theme": {
       "to": "#7b4a26",
-      "accent": "#e0a066"
+      "accent": "#e0a066",
+      "fx": "snow"
     },
     "hero": {
       "image": "images/hero-timberlane.webp",

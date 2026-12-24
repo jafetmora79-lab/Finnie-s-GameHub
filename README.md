@@ -33,18 +33,30 @@ Edit **`games.json`** only. Each game is one object:
 - `screenshots` can be empty (a placeholder image shows). The first image is the card cover.
 - Remove `"placeholder": true` once a game has real details.
 - Keep images small (about 800px wide, PNG or WebP, ideally under 150 KB each) and put them in `images/`.
-- `theme.accent` sets the colour of the card's glow and the page glow while the game is in the banner.
+- `theme.accent` is the game's colour: it lights the select screen, the card and the game's page.
+- `theme.fx` is the pixel weather drifting over the banner: `embers`, `snow`, `mist` or `dust`. Leave it out for none.
+- The small tags on cards come from the `Genre` and `Engine` entries in `about.facts`.
 - Each game's description is its own text. Keep them separate.
 
-## Featured banner
+## Select screen (top of the page)
 
-The big banner at the top rotates through every game that has a `hero` entry in `games.json`:
+The select screen at the top rotates through every game that has a `hero` entry in `games.json`:
 
 ```json
 "hero": { "image": "images/hero-my-game.webp", "focus": "50% 50%", "kicker": "Optional small label", "blurb": "Optional text (defaults to the description)" }
 ```
 
-Use a wide image (about 1280px, WebP). `focus` picks which part of the image stays visible when it is cropped. Games without `hero` simply do not appear in the banner. Optional `playLabel` changes the button text (default "Play demo"), and `theme.accent` sets the colour the page glows while that game is featured.
+Use a wide image (about 1280px, WebP). `focus` picks which part of the image stays visible when it is cropped. Games without `hero` simply do not appear there. Optional `playLabel` changes the button text (default "Play demo").
+
+Visitors can choose a game with the mouse, touch, the left/right arrow keys, or a connected controller (d-pad to choose, A to open the game's page). Choosing one turns auto-play off.
+
+## Files
+
+- `hub.js`: helpers shared by both pages, including the pixel weather
+- `app.js`: home page; `game.js`: game pages
+- `images/cabin-scene.svg`: the cabin at the bottom of the home page
+
+When you change a CSS or JS file, bump the `?v=` number in `index.html` and `game.html`.
 
 ## Still to supply for the placeholder games
 
