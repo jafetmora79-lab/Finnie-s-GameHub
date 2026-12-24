@@ -102,6 +102,147 @@
     }
   },
   {
+    "id": "wake-the-giant",
+    "title": "Wake the Giant",
+    "status": "Playable in development",
+    "description": "A first-person cleaning game on a sleeping stone giant. Pull off the cursed moss, buy sillier and stronger tools, and climb him from hand to head until he can wake.",
+    "screenshots": [
+      "images/wake-the-giant.webp"
+    ],
+    "demoUrl": "https://jafetmora79-lab.github.io/WrongWorld/",
+    "playLabel": "Play game",
+    "theme": {
+      "to": "#3f6b2a",
+      "accent": "#a5d65a",
+      "fx": "dust"
+    },
+    "hero": {
+      "image": "images/hero-wake-the-giant.webp",
+      "focus": "50% 45%",
+      "kicker": "Clean. Climb. Wake him up.",
+      "blurb": "The town's guardian is 150 metres of stone, fast asleep under a coat of cursed moss. Somebody has to clean him. That is you."
+    },
+    "video": {
+      "src": "videos/wake-the-giant.mp4",
+      "poster": "images/trailer-wake-the-giant.webp",
+      "length": "20 seconds"
+    },
+    "about": {
+      "tagline": "The level is a giant.",
+      "intro": [
+        "Long ago, a giant of stone watched over the valley. Then an evil wizard cut cursed signs into him, moss grew out of them, and he fell asleep. Nobody has dared to clean him since the last person who tried got stomped on.",
+        "You start with bare hands and a small pouch. Every handful of moss goes into the town wizard's cauldrons and comes back as magic for better tools, and as power to reach the giant in his dreams and ask him to turn over."
+      ],
+      "gallery": {
+        "title": "From bare hands to magic",
+        "text": "All pictures are from the game.",
+        "items": [
+          {
+            "image": "images/giant-1.webp",
+            "title": "The guardian",
+            "text": "He watched over the valley, and nothing ever got past him."
+          },
+          {
+            "image": "images/giant-2.webp",
+            "title": "Fast asleep",
+            "text": "The curse covered him in moss from head to foot."
+          },
+          {
+            "image": "images/giant-3.webp",
+            "title": "Start by hand",
+            "text": "One handful at a time, into a small bag."
+          },
+          {
+            "image": "images/giant-4.webp",
+            "title": "Bodkin's workshop",
+            "text": "Tools, potions, bags and pixies. Button the cat is not for sale."
+          },
+          {
+            "image": "images/giant-5.webp",
+            "title": "Better tools",
+            "text": "The pressure sprayer washes moss off in long sweeps."
+          },
+          {
+            "image": "images/giant-6.webp",
+            "title": "Turn him over",
+            "text": "The wizard asks nicely, and a hand the size of a hill rolls over."
+          }
+        ]
+      },
+      "pointsTitle": "What you do",
+      "points": [
+        "Pull, scrape, scrub, vacuum and wash away a whole coat of moss, and see exactly where you have been.",
+        "Climb the giant himself. There is no fall damage and no way to lose.",
+        "Buy tools, potions, bags and pixie helpers from Bodkin, who keeps the workshop with his cat Button.",
+        "Ask the wizard to turn a hand, an arm or a leg, and clean the side he was lying on.",
+        "Find ancient signs and lost things under the moss, and watch the town rebuild as he gets cleaner."
+      ],
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Walk / jump",
+          "WASD / Space"
+        ],
+        [
+          "Look / use your tool",
+          "Mouse / Left click"
+        ],
+        [
+          "Climb (after the Climbing Potion)",
+          "Walk into his stone"
+        ],
+        [
+          "Cauldron, workshop, wizard",
+          "E"
+        ],
+        [
+          "Run (after the Sprint Potion)",
+          "Shift"
+        ],
+        [
+          "Upgrades (after the workshop)",
+          "Tab"
+        ],
+        [
+          "Change tool",
+          "Mouse wheel"
+        ],
+        [
+          "Map",
+          "M"
+        ],
+        [
+          "Pause and settings",
+          "Esc"
+        ]
+      ],
+      "controlsNote": "The game saves by itself, in your browser.",
+      "progress": "In active development and free to play in your browser right now. There are two guardians to clean, days and nights, music and three places to save. It is a big first download (about 63 MB), and it runs best on a computer with a mouse. The balance and sound are still being worked on.",
+      "facts": [
+        [
+          "Genre",
+          "Incremental cleaning"
+        ],
+        [
+          "View",
+          "First person"
+        ],
+        [
+          "Setting",
+          "A storybook valley with a 150 m stone giant"
+        ],
+        [
+          "Plays",
+          "In your browser, with keyboard and mouse"
+        ],
+        [
+          "Engine",
+          "Godot 4.7"
+        ]
+      ]
+    }
+  },
+  {
     "id": "bred-to-kill",
     "title": "Bred to Kill",
     "status": "Entered in a game jam",
@@ -321,16 +462,18 @@
       "tagline": "Greyhaven · Friday",
       "intro": [
         "THE VEIL is a first-person survival-horror game set in Greyhaven, a small fictional American town. It has a deliberately low-poly, pixel-textured look, inspired by retro indie horror.",
-        "It begins as an ordinary Friday evening. Then an ancient, unexplained mist arrives, and the town stops being safe."
+        "It begins as an ordinary Friday evening. Then an ancient, unexplained mist arrives, and the town stops being safe.",
+        "You search the town, look after the few people you meet, and try to stay out of sight of what walks in the mist."
       ],
       "pointsTitle": "What it's aiming for",
       "points": [
         "Normality before terror: the town feels ordinary before anything goes wrong.",
         "Atmosphere over spectacle: sound, silhouettes and limited visibility do the scaring.",
         "Survival with agency: scarce resources, exploration and limited combat.",
-        "Human stakes: distinctive survivors, trust, fear and disagreement."
+        "Human stakes: distinctive survivors, trust, fear and disagreement.",
+        "Work with your hands: fix the car under its hood, pump petrol, reset a breaker box, turn heavy wheels."
       ],
-      "progress": "A playable demo covers the first three chapters: a quiet Friday evening, a last stop in town, and the night the mist arrives.",
+      "progress": "The free Windows demo covers the first three chapters, about 20 to 30 minutes. The full story has 16 chapters and is being polished right now. The newest work is not in the demo yet: rebuilt shops and houses, deer on the night road, a car you repair part by part, new hands-on puzzles, more scares on the long walks, and a voice for every character.",
       "facts": [
         [
           "Genre",
@@ -345,8 +488,75 @@
           "Low-poly, pixel-textured"
         ],
         [
+          "Demo",
+          "Chapters 1 to 3, about 20 to 30 minutes"
+        ],
+        [
+          "Plays",
+          "On Windows 10 or 11 (about 100 MB)"
+        ],
+        [
           "Engine",
           "Godot 4.3"
+        ]
+      ],
+      "gallery": {
+        "title": "Greyhaven, before and after",
+        "text": "New pictures from the December 2026 build.",
+        "items": [
+          {
+            "image": "images/veil-1.webp",
+            "title": "The road into town",
+            "text": "Slow down. You are not the only one on it."
+          },
+          {
+            "image": "images/veil-2.webp",
+            "title": "Friday evening",
+            "text": "Mabel's and the game shop, still open and quiet."
+          },
+          {
+            "image": "images/veil-3.webp",
+            "title": "After the mist",
+            "text": "The same street, a little later."
+          },
+          {
+            "image": "images/veil-4.webp",
+            "title": "Mabel's",
+            "text": "Dresses, coats and, if you search, a few things you will need."
+          },
+          {
+            "image": "images/veil-5.webp",
+            "title": "Hobb & Son",
+            "text": "Menswear and shoes, right next door."
+          },
+          {
+            "image": "images/veil-6.webp",
+            "title": "The gas station mart",
+            "text": "Snacks, water and, if you are lucky, something more useful."
+          }
+        ]
+      },
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Move / look",
+          "WASD / Mouse"
+        ],
+        [
+          "Interact",
+          "E"
+        ],
+        [
+          "Inventory",
+          "Tab"
+        ],
+        [
+          "Sprint / crouch",
+          "Shift / Ctrl"
+        ],
+        [
+          "Pause",
+          "Esc"
         ]
       ]
     }
