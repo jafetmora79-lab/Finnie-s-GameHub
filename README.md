@@ -56,6 +56,14 @@ A game can have a trailer on its own page. Put the file in `videos/` (MP4, H.264
 
 The banner link then says "Watch trailer". The video only downloads when someone presses play.
 
+## Picture gallery
+
+A game page can show a row of captioned pictures, in order (Timberline uses it for the stages of the house):
+
+```json
+"about": { "gallery": { "title": "From old cabin to lodge", "text": "Optional intro.", "items": [{ "image": "images/my-game-1.webp", "title": "Stage one", "text": "Optional caption." }] } }
+```
+
 ## Select screen (top of the page)
 
 The select screen at the top rotates through every game that has a `hero` entry in `games.json`:
@@ -78,7 +86,7 @@ When you change a CSS or JS file, bump the `?v=` number in `index.html` and `gam
 
 ## Still to supply for the placeholder games
 
-For **The Veil**, **Quarry Days** and **Timberline**, fill in: `description`, `screenshots`, `status` (for example "In development", "Playable demo") and `demoUrl` (if there is one). Nothing is invented; empty fields show as "to be added".
+For **The Veil** and **Quarry Days**, fill in: `description`, `screenshots`, `status` (for example "In development", "Playable demo") and `demoUrl` (if there is one). Nothing is invented; empty fields show as "to be added".
 
 **Worth a Fortune** still needs its `screenshots` (add a file under `images/` and list it).
 

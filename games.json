@@ -391,8 +391,8 @@
   {
     "id": "timberlane",
     "title": "Timberline",
-    "status": null,
-    "description": "A winter on the mountain above Pinecrest.",
+    "status": "In development",
+    "description": "A cosy first-person winter survival game. Chop wood, keep the furnace burning and turn a run-down cabin above Pinecrest into a mountain lodge.",
     "screenshots": [
       "images/timberlane.webp"
     ],
@@ -408,8 +408,112 @@
     },
     "about": {
       "tagline": "A winter on the mountain above Pinecrest.",
-      "intro": [],
-      "soon": true
+      "intro": [
+        "You are Jack Reyes. After years of hard work you quit your job and bought the land you always dreamed of, high on a snowy mountain, with an old cabin that needs a lot of love.",
+        "Below you is Pinecrest, a small town with a diner, shops and people worth knowing. The cold is the real danger here, and it is a forgiving one: the winter deepens, but there is no deadline and you set the pace."
+      ],
+      "gallery": {
+        "title": "From old cabin to lodge",
+        "text": "Your house is the heart of the game. You cut the logs, haul the stone and hammer each stage together in your own yard.",
+        "items": [
+          {
+            "image": "images/timberline-home-1.webp",
+            "title": "The Sound Cabin",
+            "text": "Gaps filled, a new floor and real glass in the windows."
+          },
+          {
+            "image": "images/timberline-home-2.webp",
+            "title": "The Homestead",
+            "text": "A bigger cabin with a full porch, a stone chimney and a kitchen."
+          },
+          {
+            "image": "images/timberline-home-3.webp",
+            "title": "The Log House",
+            "text": "Two rooms, a hearth and a bedroom with a door."
+          },
+          {
+            "image": "images/timberline-home-4.webp",
+            "title": "The Chalet",
+            "text": "A great hall open to the rafters, a balcony and a loft to sleep in."
+          },
+          {
+            "image": "images/timberline-home-5.webp",
+            "title": "The Mountain Lodge",
+            "text": "A larger hall, and a den full of books."
+          },
+          {
+            "image": "images/timberline-home-6.webp",
+            "title": "Timberline Lodge",
+            "text": "A timber entrance, a workshop wing, a fire pit and lights in the yard."
+          }
+        ]
+      },
+      "pointsTitle": "What you do",
+      "points": [
+        "Fell trees, split logs and keep the furnace burning through freezing nights.",
+        "Shovel out the mountain road, then drive your old pickup down to Pinecrest.",
+        "Eat at the diner, sell your wood and buy better tools and warmer clothes.",
+        "Do favours for the townsfolk. The friends you make help you raise your bigger houses.",
+        "Watch the weather, and meet deer, wolves and bears in the woods. They can be tense, but they never hurt you."
+      ],
+      "controlsTitle": "Getting around",
+      "controls": [
+        [
+          "Walk / sprint / jump",
+          "WASD / Shift / Space"
+        ],
+        [
+          "Look around",
+          "Mouse"
+        ],
+        [
+          "Swing the axe, dig, throw snow",
+          "Left click"
+        ],
+        [
+          "Use, pick up, talk, drive the truck",
+          "E"
+        ],
+        [
+          "Signal flare / bear spray",
+          "F / G"
+        ],
+        [
+          "Move furniture / turn it",
+          "M / R"
+        ],
+        [
+          "Pause",
+          "Esc"
+        ]
+      ],
+      "progress": "In active development and already playable, with all six stages of the house in the game. The latest work added houses you build yourself, favours for the townsfolk, furnished homes and shops in Pinecrest, snow you can really dig, and animals that move more naturally. There is no public demo yet.",
+      "facts": [
+        [
+          "Genre",
+          "Cosy winter survival"
+        ],
+        [
+          "View",
+          "First person"
+        ],
+        [
+          "Setting",
+          "Pinecrest, a snowy mountain town"
+        ],
+        [
+          "Look",
+          "Low-poly, pixel-textured"
+        ],
+        [
+          "Platform",
+          "Windows (in development)"
+        ],
+        [
+          "Engine",
+          "Godot 4.3"
+        ]
+      ]
     }
   }
 ]

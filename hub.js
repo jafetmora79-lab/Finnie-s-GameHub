@@ -68,7 +68,12 @@ var Hub = (function () {
   function weather(canvas) {
     var ctx = canvas.getContext('2d'), list = [], kind = null, color = '#fff', w = 0, h = 0, raf = 0, last = 0, seen = true;
     function rnd(r) { return r[0] + Math.random() * (r[1] - r[0]); }
-    function size() { w = canvas.width = canvas.clientWidth; h = canvas.height = canvas.clientHeight; }
+    function size() {                     // on a new size, spread the particles over it again
+      var cw = canvas.clientWidth, ch = canvas.clientHeight;
+      if (cw === w && ch === h) return;
+      w = canvas.width = cw; h = canvas.height = ch;
+      list.forEach(function (p) { p.x = Math.random() * w; p.y = Math.random() * h; });
+    }
     function frame(t) {
       raf = 0;
       if (!kind || !seen || document.hidden) return;
@@ -86,7 +91,7 @@ var Hub = (function () {
     }
     function wake() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
     if (!reduce) {
-      window.addEventListener('resize', size);
+      if (window.ResizeObserver) new ResizeObserver(size).observe(canvas); else window.addEventListener('resize', size);
       document.addEventListener('visibilitychange', wake);
       if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; wake(); }).observe(canvas);
     }

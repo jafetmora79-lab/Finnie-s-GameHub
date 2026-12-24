@@ -80,6 +80,23 @@
       root.appendChild(t);
     }
 
+    /* gallery: a row of captioned pictures, in order */
+    if (a.gallery && a.gallery.items && a.gallery.items.length) {
+      var ga = section(a.gallery.title || 'Gallery', 'star'), ol = el('ol', 'gallery');
+      ga.classList.add('wrap');
+      if (a.gallery.text) ga.appendChild(el('p', null, a.gallery.text));
+      a.gallery.items.forEach(function (it) {
+        var li = el('li'), pic = el('span', 'thumb'), img = Hub.image(null, null, it.title);
+        img.loading = 'lazy'; img.src = it.image;
+        pic.appendChild(img); li.appendChild(pic);
+        li.appendChild(el('h3', null, it.title));
+        if (it.text) li.appendChild(el('p', null, it.text));
+        ol.appendChild(li);
+      });
+      ga.appendChild(ol);
+      root.appendChild(ga);
+    }
+
     var body = el('div', 'wrap gbody'), main = el('div', 'gmain');
 
     var about = section('About the game', 'book');
