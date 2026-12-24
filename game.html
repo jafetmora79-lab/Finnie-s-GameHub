@@ -5,35 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Game | Finnie's GameHub</title>
   <meta name="description" content="About this game on Finnie's GameHub.">
-  <meta name="theme-color" content="#0d1020">
+  <meta name="theme-color" content="#0f1029">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/VeilPixel.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body class="gp">
-  <div id="top" class="wrap">
-    <header class="top">
+  <header id="top" class="top">
+    <div class="wrap">
       <a class="brand" href="index.html" aria-label="Finnie's GameHub, home">
-        <img class="logo" src="images/logo-mountains.png" alt="" aria-hidden="true" width="276" height="91">
+        <img class="logo" src="images/logo-mountains.png" alt="" width="276" height="91">
         <span>Finnie's GameHub</span>
       </a>
-      <span class="rule" aria-hidden="true"></span>
       <nav aria-label="Sections">
-        <a class="on" href="index.html#games"><img class="ic" src="images/icons/gamepad.png" alt="" aria-hidden="true">Games</a>
-        <a href="index.html#about"><img class="ic" src="images/icons/book.png" alt="" aria-hidden="true">About</a>
-        <a href="https://github.com/jafetmora79-lab" target="_blank" rel="noopener noreferrer"><img class="ic" src="images/icons/external.png" alt="" aria-hidden="true">GitHub</a>
+        <a href="index.html#games"><img class="ic" src="images/icons/gamepad.png" alt="">Games</a>
+        <a href="index.html#about"><img class="ic" src="images/icons/book.png" alt="">About</a>
+        <a href="https://github.com/jafetmora79-lab" target="_blank" rel="noopener noreferrer"><img class="ic" src="images/icons/external.png" alt="">GitHub</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    
-    <main>
-      <p class="back"><a href="index.html#games">&larr; All games</a></p>
-      <section id="game" aria-live="polite"><p class="note">Loading...</p></section>
-    </main>
-    <footer class="foot"><a href="index.html#games">&larr; Back to all games</a></footer>
-  </div>
-  <script src="game.js?v=17"></script>
+  <main>
+    <div id="game"><p class="wrap note">Loading...</p></div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span>Finnie's GameHub</span>
+      <a href="index.html#games">Back to all games</a>
+    </div>
+  </footer>
+  <script src="hub.js?v=18"></script>
+  <script src="game.js?v=18"></script>
 </body>
 </html>
