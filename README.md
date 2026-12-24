@@ -78,7 +78,7 @@ When you change a CSS or JS file, bump the `?v=` number in `index.html` and `gam
 
 ## Still to supply for the placeholder games
 
-For **The Veil**, **Quarry Days** and **Timberlane**, fill in: `description`, `screenshots`, `status` (for example "In development", "Playable demo") and `demoUrl` (if there is one). Nothing is invented; empty fields show as "to be added".
+For **The Veil**, **Quarry Days** and **Timberline**, fill in: `description`, `screenshots`, `status` (for example "In development", "Playable demo") and `demoUrl` (if there is one). Nothing is invented; empty fields show as "to be added".
 
 **Worth a Fortune** still needs its `screenshots` (add a file under `images/` and list it).
 
