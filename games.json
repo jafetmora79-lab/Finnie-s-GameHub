@@ -123,6 +123,11 @@
     },
     "playLabel": "Play game",
     "jam": "OpenGame Game Jam #2",
+    "video": {
+      "src": "videos/bred-to-kill.mp4",
+      "poster": "images/trailer-bred-to-kill.webp",
+      "length": "20 seconds"
+    },
     "about": {
       "tagline": "Champions are not born. They're bred.",
       "intro": [
@@ -220,6 +225,11 @@
       "focus": "50% 60%"
     },
     "playLabel": "Play game",
+    "video": {
+      "src": "videos/worth-a-fortune.mp4",
+      "poster": "images/trailer-worth-a-fortune.webp",
+      "length": "20 seconds"
+    },
     "about": {
       "tagline": "Antique Shop Simulator",
       "intro": [
@@ -302,6 +312,11 @@
       "image": "images/hero-the-veil.webp",
       "focus": "50% 30%"
     },
+    "video": {
+      "src": "videos/the-veil.mp4",
+      "poster": "images/trailer-the-veil.webp",
+      "length": "20 seconds"
+    },
     "about": {
       "tagline": "Greyhaven · Friday",
       "intro": [
@@ -354,6 +369,11 @@
       "image": "images/hero-quarry-days.webp",
       "focus": "50% 62%"
     },
+    "video": {
+      "src": "videos/quarry-days.mp4",
+      "poster": "images/trailer-quarry-days.webp",
+      "length": "20 seconds"
+    },
     "about": {
       "tagline": "Cut the rock. Run the business. Keep the family quarry alive.",
       "intro": [
@@ -405,6 +425,11 @@
     "hero": {
       "image": "images/hero-timberlane.webp",
       "focus": "50% 58%"
+    },
+    "video": {
+      "src": "videos/timberline.mp4",
+      "poster": "images/trailer-timberline.webp",
+      "length": "20 seconds"
     },
     "about": {
       "tagline": "A winter on the mountain above Pinecrest.",
