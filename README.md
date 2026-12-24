@@ -38,6 +38,24 @@ Edit **`games.json`** only. Each game is one object:
 - The small tags on cards come from the `Genre` and `Engine` entries in `about.facts`.
 - Each game's description is its own text. Keep them separate.
 
+## Download link
+
+Optional, for a version people can download (link to a GitHub release; files over 100 MB cannot go in this repo):
+
+```json
+"download": { "url": "https://github.com/.../my-game.zip", "label": "Download for Windows", "size": "160 MB", "note": "How to start it." }
+```
+
+## Trailer
+
+A game can have a trailer on its own page. Put the file in `videos/` (MP4, H.264, under 100 MB, ideally about 20 MB) and add:
+
+```json
+"video": { "src": "videos/my-game.mp4", "poster": "images/trailer-my-game.webp", "length": "40 seconds" }
+```
+
+The banner link then says "Watch trailer". The video only downloads when someone presses play.
+
 ## Select screen (top of the page)
 
 The select screen at the top rotates through every game that has a `hero` entry in `games.json`:
@@ -54,7 +72,7 @@ Visitors can choose a game with the mouse, touch, the left/right arrow keys, or 
 
 - `hub.js`: helpers shared by both pages, including the pixel weather
 - `app.js`: home page; `game.js`: game pages
-- `images/cabin-scene.svg`: the cabin at the bottom of the home page
+- `images/icons/`, `images/btn-*.png`: icons and button plates
 
 When you change a CSS or JS file, bump the `?v=` number in `index.html` and `game.html`.
 

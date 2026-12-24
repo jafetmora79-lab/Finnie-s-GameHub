@@ -32,10 +32,10 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .top{position:relative;z-index:3}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:18px}
 .brand{display:flex;align-items:center;gap:14px;color:var(--ink);text-decoration:none}
-.brand svg{width:56px;height:21px;flex:none}
+.brand .logo{width:58px;height:auto;flex:none}
 .brand span{font-size:26px;line-height:1.1}
 .top nav{display:flex;gap:4px}
-.top nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:9px 14px}
+.top nav a{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;padding:9px 14px}
 .top nav a:hover{background:var(--ink);color:var(--bg)}
 
 /* ---------- select screen: the current game's art lights the whole stage ---------- */
@@ -62,26 +62,34 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .cta,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .cta{margin-top:24px}
 
-/* chunky arcade buttons */
-.play,.ghost{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:8px 18px 12px;font-size:20px;line-height:1.1;text-decoration:none;clip-path:var(--notch);--n:3px}
-.play{background:var(--gold);color:#241503;box-shadow:inset 0 -5px 0 var(--gold-d),inset 0 3px 0 #ffe3a0}
+/* buttons: 9-slice plates from images/ (gold play, green jam entries, purple for the rest) */
+.play,.ghost{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px 3px;font-size:20px;line-height:1.1;text-decoration:none;
+  border:12px solid transparent;border-width:8px 12px;border-image:url(images/btn-gold.png) 38 fill/12px stretch;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.play{color:#2a1805}
 .play::before{content:"";width:12px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.ghost{background:#363c86;color:var(--ink);box-shadow:inset 0 -5px 0 #20245a,inset 0 3px 0 #5a62bd}
-.big,.cta .ghost{min-height:58px;padding:10px 24px 15px;font-size:26px}
-.play:hover,.ghost:hover{filter:brightness(1.14)}
-.play:active,.ghost:active{padding-top:12px;padding-bottom:8px;box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
-.play:focus-visible{outline-color:#241503;outline-offset:-8px}
-.ghost:focus-visible{outline-offset:-7px}
+.play.open,.ghost{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.play.open{border-image-source:url(images/btn-green.png)}
+.play.open::before{width:18px;height:18px;clip-path:none;background:url(images/icons/external-white.png) center/contain no-repeat}
+.ghost{border-image-source:url(images/btn-purple.png)}
+.big,.cta .ghost{min-height:58px;padding-inline:12px;font-size:26px}
+.play:hover,.ghost:hover{filter:brightness(1.14) drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.play:active,.ghost:active{transform:translateY(2px);filter:brightness(.95) drop-shadow(0 1px 0 rgba(0,0,0,.35))}
+
+/* pixel icons (images/icons) */
+.ic{display:inline-block;flex:none;width:20px;height:20px;object-fit:contain}
+h2 .ic{width:1em;height:1em;margin-right:.35em;vertical-align:-.12em}
 
 /* the big screen */
-.frame{grid-area:screen;padding:6px;background:var(--tint);clip-path:var(--notch);--n:7px}
+.screenbox{grid-area:screen;position:relative}
+.ribbon{position:absolute;top:-16px;right:-10px;width:clamp(104px,12vw,150px);height:auto;pointer-events:none}
+.frame{padding:6px;background:var(--tint);clip-path:var(--notch);--n:7px}
 .screens{position:relative;aspect-ratio:16/9;background:#07071a;overflow:hidden;clip-path:var(--notch);--n:6px}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .art.on{opacity:1;transform:none}
 
 /* pick-your-game rail */
 .railbox{grid-area:rail}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(64px,1fr);gap:14px;overflow-x:auto;padding:14px 0 6px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(48px,1fr);gap:14px;overflow-x:auto;padding:14px 0 6px}
 .pick{--c:var(--peri);position:relative;display:block;padding:0;border:0;background:none;color:var(--muted);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .thumb{display:block;aspect-ratio:16/9;padding:4px;background:var(--panel2);clip-path:var(--notch);--n:4px;transition:background .15s}
 .thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.62);clip-path:var(--notch);--n:3px;transition:filter .15s}
@@ -118,7 +126,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#07071a;clip-path:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% 100%,0 100%)}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .card:hover .shot img{transform:scale(1.05)}
-.badge{align-self:flex-start;margin:-18px 0 14px -20px;padding:4px 14px 4px 20px;background:var(--c);color:#0c0d22;font-weight:600;font-size:15px}
+.badge{display:flex;align-items:center;gap:7px;align-self:flex-start;margin:-18px 0 14px -20px;padding:4px 14px 4px 20px;background:var(--c);color:#0c0d22;font-weight:600;font-size:15px}
 .in{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px;background:var(--panel);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}
 .card h3{font-size:26px}.card.wide h3{font-size:33px}
 .card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{color:var(--c)}
@@ -130,11 +138,13 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 /* ---------- about: Finn's cabin at night ---------- */
 .about{position:relative;overflow:hidden;background:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300' fill='%23e9ecff' opacity='.55' shape-rendering='crispEdges'%3E%3Cpath d='M38 40h4v4h-4zM150 96h3v3h-3zM232 24h3v3h-3zM318 70h4v4h-4zM392 132h3v3h-3zM84 168h3v3h-3zM268 176h3v3h-3zM196 236h3v3h-3zM20 252h3v3h-3zM352 226h3v3h-3z'/%3E%3C/svg%3E") 0 0/420px 300px,
-  linear-gradient(180deg,var(--bg),#22276a 45%,#5560c4)}
+  linear-gradient(180deg,var(--bg),#1f2260 55%,#3f4798)}
 .hello{padding-block:64px 0;text-align:center}
 .hello h2{font-size:clamp(39px,5vw,52px)}
 .hello p{max-width:46ch;margin:14px auto 0;font-size:19px}
-.scene{width:100%;height:clamp(190px,26vw,440px);margin-top:28px;object-fit:cover;object-position:50% 100%}
+.divider{margin:0 auto 26px}
+/* the cabin tile repeats, so its trees run on to both edges of the screen */
+.scene{--w:max(80vw,440px);height:calc(var(--w)*.2094);margin:36px 0 -3px;background:url(images/scene-cabin.png) 50% 100%/var(--w) auto repeat-x}
 .foot{background:#1c2150}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:22px}
 .foot a{color:var(--ink)}
@@ -166,6 +176,10 @@ kbd{display:inline-block;min-width:34px;margin:2px;padding:3px 9px 6px;backgroun
 .facts dl{margin:0 0 22px}
 .facts dt{margin-top:14px;color:var(--muted);font-size:15px}
 .facts dd{margin:0;font-weight:600}
+.facts .ghost{margin-top:12px;font-size:18px}
+.facts .dlnote{margin-top:10px;color:var(--muted);font-size:15px}
+#trailer{padding-top:20px;margin-bottom:24px}
+#trailer video{display:block;width:100%;aspect-ratio:16/9;background:#07071a;border:6px solid var(--tint)}
 .others{padding-block:16px 64px}
 .others .rail{margin-top:10px}
 .others .thumb img{filter:none}
@@ -195,7 +209,9 @@ kbd{display:inline-block;min-width:34px;margin:2px;padding:3px 9px 6px;backgroun
   .top nav a{padding:9px 12px}
   .stage{margin-top:-112px;padding-top:120px}
   .tagline{padding-bottom:14px}
-  .brand svg{width:44px;height:17px}
+  .brand .logo{width:46px}
+  .top nav a{gap:6px}
+  .ribbon{top:-12px;right:-6px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .card:last-child:nth-child(odd){grid-column:auto}
   .lhead h2,.others h2{font-size:33px}

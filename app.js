@@ -31,9 +31,10 @@
     if (specs) c.appendChild(specs);
     var cta = el('div', 'cta'), play = Hub.playButton(g, 'big');
     if (play) cta.appendChild(play);
-    var more = el('a', 'ghost', 'See more');
-    more.href = Hub.pageUrl(g);
-    more.setAttribute('aria-label', 'See more about ' + p.main);
+    var video = g.video && g.video.src;
+    var more = el('a', 'ghost', video ? 'Watch trailer' : 'See more');
+    more.href = Hub.pageUrl(g) + (video ? '#trailer' : '');
+    more.setAttribute('aria-label', video ? 'Watch trailer: ' + p.main : 'See more about ' + p.main);
     cta.appendChild(more);
     c.appendChild(cta);
     return c;
@@ -43,6 +44,7 @@
     var name = parts(g.title).main, it = { copy: buildCopy(g) };
     it.back = Hub.image(null, 'back');
     it.art = Hub.image(null, 'art');
+    it.art.style.objectPosition = g.hero.focus || '50% 50%';
     it.back.dataset.src = it.art.dataset.src = g.hero.image;
     var b = it.pick = el('button', 'pick');
     b.type = 'button';
@@ -161,7 +163,9 @@
     c.appendChild(pic);
 
     var body = el('div', 'in');
-    body.appendChild(el('span', 'badge', g.tag || g.jam || g.status || 'In the workshop'));
+    var badge = el('span', 'badge', g.tag || g.jam || g.status || 'In the workshop');
+    if (g.tag || g.jam) Hub.withIcon(badge, g.tag ? 'tag' : 'trophy');
+    body.appendChild(badge);
     var h = el('h3'), link = el('a', null, p.main);
     link.href = url; h.appendChild(link); body.appendChild(h);
     var sub = p.sub || (g.hero && g.hero.kicker) || '';
@@ -173,12 +177,14 @@
 
     var actions = el('div', 'actions'), play = Hub.playButton(g);
     if (play) actions.appendChild(play);
-    var about = el('a', 'ghost', 'About');
+    var dl = Hub.downloadButton(g, 'Windows');
+    if (dl) actions.appendChild(dl);
+    var about = Hub.withIcon(el('a', 'ghost', 'About'), 'book');
     about.href = url; about.setAttribute('aria-label', 'About ' + p.main);
     actions.appendChild(about);
     var repo = Hub.safeUrl(g.repoUrl);
     if (repo) {
-      var r = el('a', 'ghost', 'Source');
+      var r = Hub.withIcon(el('a', 'ghost', 'Source'), 'wrench');
       r.href = repo; r.target = '_blank'; r.rel = 'noopener noreferrer';
       actions.appendChild(r);
     }

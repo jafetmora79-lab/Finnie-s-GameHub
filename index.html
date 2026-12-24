@@ -6,20 +6,23 @@
   <title>Finnie's GameHub</title>
   <meta name="description" content="Small games. Strange worlds. Made after work. Played whenever.">
   <meta name="theme-color" content="#0f1029">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/VeilPixel.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header id="top" class="top">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Finnie's GameHub, home">
-        <svg viewBox="0 0 16 6" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#e9ecff"/><rect x="5" y="1" width="1" height="1" fill="#e9ecff"/><rect x="6" y="1" width="1" height="1" fill="#7b85f0"/><rect x="7" y="1" width="1" height="1" fill="#e9ecff"/><rect x="12" y="1" width="1" height="1" fill="#e9ecff"/><rect x="4" y="2" width="5" height="1" fill="#7b85f0"/><rect x="11" y="2" width="1" height="1" fill="#e9ecff"/><rect x="12" y="2" width="1" height="1" fill="#7b85f0"/><rect x="13" y="2" width="1" height="1" fill="#e9ecff"/><rect x="3" y="3" width="7" height="1" fill="#7b85f0"/><rect x="11" y="3" width="4" height="1" fill="#7b85f0"/><rect x="2" y="4" width="14" height="1" fill="#7b85f0"/><rect x="1" y="5" width="15" height="1" fill="#7b85f0"/></svg>
+        <img class="logo" src="images/logo-mountains.png" alt="" width="276" height="91">
         <span>Finnie's GameHub</span>
       </a>
       <nav aria-label="Sections">
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-        <a href="https://github.com/jafetmora79-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#games"><img class="ic" src="images/icons/gamepad.png" alt="">Games</a>
+        <a href="#about"><img class="ic" src="images/icons/book.png" alt="">About</a>
+        <a href="https://github.com/jafetmora79-lab" target="_blank" rel="noopener noreferrer"><img class="ic" src="images/icons/external.png" alt="">GitHub</a>
       </nav>
     </div>
   </header>
@@ -35,7 +38,10 @@
         </div>
         <div class="select">
           <div id="copies" class="copies"></div>
-          <div class="frame"><div id="screens" class="screens"></div></div>
+          <div class="screenbox">
+            <div class="frame"><div id="screens" class="screens"></div></div>
+            <img class="ribbon" src="images/ribbon-featured.png" alt="" width="357" height="103">
+          </div>
           <div class="railbox">
             <div id="rail" class="rail" role="group" aria-label="Choose a featured game"></div>
             <button id="pause" class="auto" type="button" aria-pressed="true">Auto-play: on</button>
@@ -46,7 +52,7 @@
 
     <section id="games" class="wrap library" aria-labelledby="games-h">
       <div class="lhead">
-        <h2 id="games-h">Pick your next world</h2>
+        <h2 id="games-h"><img class="ic" src="images/icons/gamepad.png" alt="">Pick your next world</h2>
         <div id="filters" class="filters" role="group" aria-label="Filter games"></div>
       </div>
       <div id="games-grid" class="grid"><p class="note">Loading games...</p></div>
@@ -55,10 +61,11 @@
 
     <section id="about" class="about" aria-labelledby="about-h">
       <div class="wrap hello">
+        <img class="divider" src="images/divider.png" alt="" width="345" height="52" loading="lazy">
         <h2 id="about-h">Hey, I'm Finn.</h2>
         <p>I make games in the hours I can steal after work. Hope you find something you enjoy.</p>
       </div>
-      <img class="scene" src="images/cabin-scene.svg" alt="" loading="lazy">
+      <div class="scene" aria-hidden="true"></div>
     </section>
   </main>
   <footer class="foot">
@@ -67,7 +74,7 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
-  <script src="hub.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="hub.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

@@ -29,14 +29,26 @@ var Hub = (function () {
     if (src) img.src = src;
     return img;
   }
-  /* The gold "play" button, or null when the game has no link yet. */
+  function icon(name) { var i = el('img', 'ic'); i.alt = ''; i.src = 'images/icons/' + name + '.png'; return i; }
+  function withIcon(n, name) { n.insertBefore(icon(name), n.firstChild); return n; }
+  /* The gold "play" button, (green for jam entries), or null when the game has no link yet. */
   function playButton(g, cls) {
     var url = safeUrl(g.demoUrl);
     if (!url) return null;
     var label = g.playLabel || 'Play demo';
-    var a = el('a', 'play' + (cls ? ' ' + cls : ''), label);
+    var a = el('a', 'play' + (g.jam ? ' open' : '') + (cls ? ' ' + cls : ''), label);
     a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.setAttribute('aria-label', label + ': ' + parts(g.title).main + ' (opens in a new tab)');
+    return a;
+  }
+  /* Optional download button; text is the short label shown on it. */
+  function downloadButton(g, text) {
+    var d = g.download, url = d && safeUrl(d.url);
+    if (!url) return null;
+    var full = (d.label || 'Download') + (d.size ? ' (' + d.size + ')' : '');
+    var a = withIcon(el('a', 'ghost', text || full), 'download');
+    a.href = url;
+    a.setAttribute('aria-label', full + ': ' + parts(g.title).main);
     return a;
   }
   /* Small facts row: genre and engine, only when games.json has them. */
@@ -101,5 +113,5 @@ var Hub = (function () {
   var LOAD_ERROR = 'Could not load the games list. If you opened this file directly, serve the folder with a local web server instead.';
 
   return { reduce: reduce, el: el, safeUrl: safeUrl, parts: parts, accent: accent, pageUrl: pageUrl, cover: cover, image: image,
-    playButton: playButton, specs: specs, weather: weather, games: games, LOAD_ERROR: LOAD_ERROR };
+    icon: icon, withIcon: withIcon, playButton: playButton, downloadButton: downloadButton, specs: specs, weather: weather, games: games, LOAD_ERROR: LOAD_ERROR };
 })();

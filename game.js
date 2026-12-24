@@ -2,9 +2,9 @@
   var el = Hub.el, parts = Hub.parts;
   var root = document.getElementById('game');
 
-  function section(title) {
+  function section(title, icon) {
     var s = el('section', 'gsec');
-    s.appendChild(el('h2', null, title));
+    s.appendChild(Hub.withIcon(el('h2', null, title), icon));
     return s;
   }
 
@@ -41,14 +41,19 @@
     if (specs) c.appendChild(specs);
     var cta = el('div', 'cta');
     cta.appendChild(Hub.playButton(g, 'big') || el('p', 'blurb', 'No play link yet.'));
+    var dl = Hub.downloadButton(g, 'Windows');
+    if (dl) cta.appendChild(dl);
     c.appendChild(cta);
     var copies = el('div', 'copies');
     copies.appendChild(c);
     wrap.appendChild(copies);
     var frame = el('div', 'frame'), screens = el('div', 'screens');
-    screens.appendChild(Hub.image(src, 'art on'));
+    var art = Hub.image(src, 'art on'), box = el('div', 'screenbox');
+    art.style.objectPosition = h.focus || '50% 50%';
+    screens.appendChild(art);
     frame.appendChild(screens);
-    wrap.appendChild(frame);
+    box.appendChild(frame);
+    wrap.appendChild(box);
     stage.appendChild(wrap);
     root.appendChild(stage);
     Hub.weather(fx)(g);
@@ -63,9 +68,21 @@
     root.textContent = '';
     banner(g, sub);
 
+    /* trailer (nothing downloads until it is played) */
+    if (g.video && g.video.src) {
+      var t = section('Trailer', 'monitor'), v = el('video');
+      t.id = 'trailer'; t.classList.add('wrap');
+      v.controls = true; v.preload = 'none'; v.playsInline = true;
+      if (g.video.poster) v.poster = g.video.poster;
+      v.setAttribute('aria-label', p.main + ' trailer' + (g.video.length ? ', ' + g.video.length : ''));
+      v.src = g.video.src;
+      t.appendChild(v);
+      root.appendChild(t);
+    }
+
     var body = el('div', 'wrap gbody'), main = el('div', 'gmain');
 
-    var about = section('About the game');
+    var about = section('About the game', 'book');
     var intro = (a.intro || []).filter(Boolean);
     if (a.tagline && a.tagline !== sub) about.appendChild(el('p', 'lede', a.tagline));
     if (intro.length) intro.forEach(function (t) { about.appendChild(el('p', null, t)); });
@@ -74,12 +91,12 @@
     main.appendChild(about);
 
     if (a.points && a.points.length) {
-      var s = section(a.pointsTitle || 'What you do'), ul = el('ul', 'plist');
+      var s = section(a.pointsTitle || 'What you do', 'star'), ul = el('ul', 'plist');
       a.points.forEach(function (t) { ul.appendChild(el('li', null, t)); });
       s.appendChild(ul); main.appendChild(s);
     }
     if (a.controls && a.controls.length) {
-      var k = section(a.controlsTitle || 'Controls'), dl = el('dl', 'keys');
+      var k = section(a.controlsTitle || 'Controls', 'gamepad'), dl = el('dl', 'keys');
       a.controls.forEach(function (row) {
         var r = el('div');
         r.appendChild(el('dt', null, row[0])); r.appendChild(keys(row[1]));
@@ -90,13 +107,13 @@
       main.appendChild(k);
     }
     if (a.progress) {
-      var pr = section("Where it's at");
+      var pr = section("Where it's at", 'flask');
       pr.appendChild(el('p', null, a.progress)); main.appendChild(pr);
     }
     body.appendChild(main);
 
     var side = el('aside', 'facts'), inner = el('div');
-    inner.appendChild(el('h2', null, 'Game info'));
+    inner.appendChild(Hub.withIcon(el('h2', null, 'Game info'), 'info'));
     var info = el('dl');
     [['Status', g.status || 'In the workshop']].concat(g.jam ? [['Jam', g.jam]] : [], a.facts || []).forEach(function (f) {
       info.appendChild(el('dt', null, f[0])); info.appendChild(el('dd', null, f[1]));
@@ -104,6 +121,11 @@
     inner.appendChild(info);
     var play = Hub.playButton(g);
     if (play) inner.appendChild(play);
+    var dl = Hub.downloadButton(g);
+    if (dl) {
+      inner.appendChild(dl);
+      if (g.download.note) inner.appendChild(el('p', 'dlnote', g.download.note));
+    }
     side.appendChild(inner);
     body.appendChild(side);
     root.appendChild(body);
@@ -127,6 +149,11 @@
     }
   }
 
+  function jumpToTrailer() {
+    var t = location.hash === '#trailer' && document.getElementById('trailer');
+    if (t) t.scrollIntoView();
+  }
+
   function message(text, link) {
     root.textContent = '';
     var p = el('p', 'wrap note', text);
@@ -138,7 +165,7 @@
   Hub.games()
     .then(function (list) {
       var g = list.filter(function (x) { return x.id === id; })[0];
-      if (g) render(g, list); else message('We could not find that game. ', true);
+      if (g) { render(g, list); jumpToTrailer(); } else message('We could not find that game. ', true);
     })
     .catch(function (e) { if (window.console) console.error(e); message(Hub.LOAD_ERROR); });
 })();
