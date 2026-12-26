@@ -110,6 +110,12 @@
       "images/wake-the-giant.webp"
     ],
     "demoUrl": "https://jafetmora79-lab.github.io/WrongWorld/",
+    "download": {
+      "url": "https://jafetmora79-lab.github.io/WrongWorld/AGiantMess-windows.zip",
+      "label": "Download for Windows",
+      "size": "93 MB",
+      "note": "Unzip it, then start AGiantMess.exe. If Windows shows a blue warning, that is because the game is not signed: choose More info, then Run anyway."
+    },
     "playLabel": "Play game",
     "theme": {
       "to": "#3f6b2a",
@@ -216,8 +222,8 @@
           "Esc"
         ]
       ],
-      "controlsNote": "The game saves by itself, in your browser.",
-      "progress": "In active development and free to play in your browser right now. There are two guardians to clean, days and nights, music and three places to save. It is a big first download (about 63 MB), and it runs best on a computer with a mouse. The balance and sound are still being worked on.",
+      "controlsNote": "The game saves by itself, in your browser or on your PC.",
+      "progress": "In active development and free to play right now, in your browser or as a Windows download. There are two guardians to clean, days and nights, music and three places to save. In the browser it is a big first download (about 63 MB), and it runs best on a computer with a mouse. The balance and sound are still being worked on.",
       "facts": [
         [
           "Genre",
@@ -233,7 +239,7 @@
         ],
         [
           "Plays",
-          "In your browser, with keyboard and mouse"
+          "In your browser or on Windows, with keyboard and mouse"
         ],
         [
           "Engine",
