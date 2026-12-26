@@ -177,7 +177,7 @@
 
     var actions = el('div', 'actions'), play = Hub.playButton(g);
     if (play) actions.appendChild(play);
-    var dl = Hub.downloadButton(g, 'Windows');
+    var dl = Hub.downloadButton(g, (g.download && g.download.short) || 'Windows');
     if (dl) actions.appendChild(dl);
     var about = Hub.withIcon(el('a', 'ghost', 'About'), 'book');
     about.href = url; about.setAttribute('aria-label', 'About ' + p.main);

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The Veil: full game playtest | Finnie's GameHub</title>
+  <meta name="description" content="Download the full playtest version of The Veil for Windows.">
+  <meta name="theme-color" content="#0f1029">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preload" href="fonts/VeilPixel.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20">
+  <style>
+    .pt{max-width:760px;padding-block:28px 72px;display:grid;gap:22px}
+    .pt h1{font-size:clamp(33px,5vw,52px)}
+    .pt h2{font-size:26px;margin-bottom:10px}
+    .pt button{cursor:pointer;background:none;justify-self:start}
+    .pt button:disabled{opacity:.6;cursor:default}
+    .pt progress{width:100%;height:18px;accent-color:#ffc145}
+    .pt ol,.pt ul{margin:0;padding-left:22px;display:grid;gap:6px}
+    .pt code{overflow-wrap:anywhere}
+  </style>
+</head>
+<body class="gp">
+  <header id="top" class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Finnie's GameHub, home">
+        <img class="logo" src="images/logo-mountains.png" alt="" width="276" height="91">
+        <span>Finnie's GameHub</span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap pt">
+    <a class="crumb" href="game.html?g=the-veil">&larr; The Veil</a>
+    <div>
+      <h1>The Veil: full game</h1>
+      <p class="sub">Playtest build 53, for Windows 10 or 11. All 16 chapters.</p>
+    </div>
+    <p>This is an unfinished test version, up for a short time. Expect bugs.</p>
+    <button id="go" class="ghost big" type="button">Download (278 MB)</button>
+    <div id="state" hidden>
+      <progress id="bar" max="1" value="0" aria-label="Download progress"></progress>
+      <p id="msg" role="status"></p>
+    </div>
+    <p id="again" hidden>If nothing was saved, <a id="save">save the ZIP here</a>.</p>
+    <noscript><p>This download needs JavaScript turned on.</p></noscript>
+    <section>
+      <h2>How to start</h2>
+      <ol>
+        <li>Download on a computer, and keep this page open until the ZIP is saved.</li>
+        <li>Unzip the whole folder. Don't run the game from inside the ZIP.</li>
+        <li>Start <code>TheVeil.exe</code>. Windows may warn you because the game is not signed: choose More info, then Run anyway.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Found something wrong?</h2>
+      <p>Press F2 in the game, aim at it, click, and type a note. The README in the ZIP says where your notes are saved, so you can send them. Please also say which build you played: the main menu shows it.</p>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var BASE = 'https://raw.githubusercontent.com/jafetmora79-lab/finnie-s-gamehub/playtest/veil-full/TheVeil_playtest_53.part';
+    var NAME = 'TheVeil_Playtest_53.zip', TOTAL = 291315233;
+    var SUMS = [
+      'ac517126f5420b71e6752246331f0358af15acd61ae9f5e9329fdb588bb59488',
+      'ca74d6a7436af95ede28440ee7c3dcc78d7ae1818ee41992d87a8b0ef107056f',
+      'c3c6f78a6b1e2ebd3f2dc21144c5d09d60d00f81ed1749b578b96ad17a8d3652',
+      '7350d66ce07028e747c202547003c046d6bdc88b5c29dcea4cf42d965bb712ee'];
+    var $ = function (id) { return document.getElementById(id); };
+    var parts = [], busy = false;
+    function mb(n) { return Math.round(n / 1048576); }
+
+    async function part(i, before) {
+      var r = await fetch(BASE + i);
+      if (!r.ok) throw new Error('part ' + (i + 1) + ': ' + r.status);
+      var rd = r.body.getReader(), chunks = [], n = 0;
+      for (;;) {
+        var c = await rd.read();
+        if (c.done) break;
+        chunks.push(c.value); n += c.value.length;
+        $('bar').value = (before + n) / TOTAL;
+        $('msg').textContent = mb(before + n) + ' of ' + mb(TOTAL) + ' MB';
+      }
+      var blob = new Blob(chunks);
+      var h = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+      var hex = Array.from(new Uint8Array(h), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      if (hex !== SUMS[i]) throw new Error('part ' + (i + 1) + ' arrived damaged');
+      return blob;
+    }
+
+    async function go() {
+      if (busy) return;
+      busy = true; $('go').disabled = true; $('state').hidden = false;
+      try {
+        var have = parts.reduce(function (s, b) { return s + b.size; }, 0);
+        while (parts.length < SUMS.length) {          /* parts already here are kept on a second try */
+          var b = await part(parts.length, have);
+          parts.push(b); have += b.size;
+        }
+        var a = $('save');
+        if (!a.href) { a.href = URL.createObjectURL(new Blob(parts, { type: 'application/zip' })); a.download = NAME; }
+        $('msg').textContent = 'Done. Look for ' + NAME + ' in your downloads.';
+        $('again').hidden = false;
+        a.click();
+      } catch (e) {
+        if (window.console) console.error(e);
+        $('msg').textContent = 'The download stopped. Press the button to go on from where it was.';
+      }
+      busy = false; $('go').disabled = false;
+    }
+    $('go').addEventListener('click', go);
+    addEventListener('beforeunload', function (e) { if (busy) e.preventDefault(); });
+  })();
+  </script>
+</body>
+</html>

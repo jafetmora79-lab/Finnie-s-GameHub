@@ -41,7 +41,7 @@
     if (specs) c.appendChild(specs);
     var cta = el('div', 'cta');
     cta.appendChild(Hub.playButton(g, 'big') || el('p', 'blurb', 'No play link yet.'));
-    var dl = Hub.downloadButton(g, 'Windows');
+    var dl = Hub.downloadButton(g, (g.download && g.download.short) || 'Windows');
     if (dl) cta.appendChild(dl);
     c.appendChild(cta);
     var copies = el('div', 'copies');
