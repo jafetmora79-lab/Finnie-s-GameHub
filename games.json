@@ -103,11 +103,11 @@
   },
   {
     "id": "wake-the-giant",
-    "title": "Wake the Giant",
+    "title": "A Giant Mess",
     "status": "Playable in development",
     "description": "A first-person cleaning game on a sleeping stone giant. Pull off the cursed moss, buy sillier and stronger tools, and climb him from hand to head until he can wake.",
     "screenshots": [
-      "images/wake-the-giant.webp"
+      "images/a-giant-mess.webp"
     ],
     "demoUrl": "https://jafetmora79-lab.github.io/WrongWorld/",
     "download": {
@@ -123,14 +123,14 @@
       "fx": "dust"
     },
     "hero": {
-      "image": "images/hero-wake-the-giant.webp",
+      "image": "images/hero-a-giant-mess.webp",
       "focus": "50% 45%",
       "kicker": "Clean. Climb. Wake him up.",
       "blurb": "The town's guardian is 150 metres of stone, fast asleep under a coat of cursed moss. Somebody has to clean him. That is you."
     },
     "video": {
-      "src": "videos/wake-the-giant.mp4",
-      "poster": "images/trailer-wake-the-giant.webp",
+      "src": "videos/a-giant-mess.mp4",
+      "poster": "images/trailer-a-giant-mess.webp",
       "length": "20 seconds"
     },
     "about": {
