@@ -104,19 +104,19 @@
   {
     "id": "wake-the-giant",
     "title": "A Giant Mess",
-    "status": "Playable in development",
+    "status": "Playable demo",
     "description": "A first-person cleaning game on a sleeping stone giant. Pull off the cursed moss, buy sillier and stronger tools, and climb him from hand to head until he can wake.",
     "screenshots": [
       "images/a-giant-mess.webp"
     ],
-    "demoUrl": "https://jafetmora79-lab.github.io/WrongWorld/",
+    "demoUrl": "https://jafetmora79-lab.github.io/Finnie-s-GameHub/a-giant-mess/",
     "download": {
-      "url": "https://jafetmora79-lab.github.io/WrongWorld/AGiantMess-windows.zip",
+      "url": "https://jafetmora79-lab.github.io/Finnie-s-GameHub/a-giant-mess/AGiantMess-Demo-windows.zip",
       "label": "Download for Windows",
-      "size": "93 MB",
-      "note": "Unzip it, then start AGiantMess.exe. If Windows shows a blue warning, that is because the game is not signed: choose More info, then Run anyway."
+      "size": "88 MB",
+      "note": "Unzip it, then start AGiantMess-Demo.exe. If Windows shows a blue warning, that is because the game is not signed: choose More info, then Run anyway."
     },
-    "playLabel": "Play game",
+    "playLabel": "Play demo",
     "theme": {
       "to": "#3f6b2a",
       "accent": "#a5d65a",
@@ -194,7 +194,7 @@
           "Mouse / Left click"
         ],
         [
-          "Climb (after the Climbing Potion)",
+          "Climb (after the Sticky Boots)",
           "Walk into his stone"
         ],
         [
@@ -204,10 +204,6 @@
         [
           "Run (after the Sprint Potion)",
           "Shift"
-        ],
-        [
-          "Upgrades (after the workshop)",
-          "Tab"
         ],
         [
           "Change tool",
@@ -223,7 +219,7 @@
         ]
       ],
       "controlsNote": "The game saves by itself, in your browser or on your PC.",
-      "progress": "In active development and free to play right now, in your browser or as a Windows download. There are two guardians to clean, days and nights, music and three places to save. In the browser it is a big first download (about 63 MB), and it runs best on a computer with a mouse. The balance and sound are still being worked on.",
+      "progress": "The demo, Wake One Hand, is free: play it in your browser or download it for Windows. You clean the giant's right hand, both sides, until it wakes. In the browser it is a big first download (about 60 MB), and it runs best on a computer with a mouse. The full game, with the rest of him and a second guardian, is in development, and it can carry on from your demo save.",
       "facts": [
         [
           "Genre",
@@ -240,6 +236,10 @@
         [
           "Plays",
           "In your browser or on Windows, with keyboard and mouse"
+        ],
+        [
+          "Demo",
+          "His right hand, both sides"
         ],
         [
           "Engine",

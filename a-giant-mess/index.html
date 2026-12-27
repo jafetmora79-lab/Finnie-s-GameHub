@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>A Giant Mess: Wake One Hand (demo)</title>
+<meta name="claude:search" content="Godot build of A Giant Mess, a first-person incremental cleaning game. Pull, rake or wash cursed moss off a huge sleeping stone giant and feed it to cauldrons to buy better tools, in a mountain valley. Stylised 3D, early version.">
+<script>
+// The engine and the data are stored gzipped, the data in two halves; put them right as Godot asks for them.
+const realFetch = window.fetch.bind(window);
+window.fetch = async (url, options) => {
+  if (String(url).endsWith('index.pck')) {
+    const halves = await Promise.all([1, 2].map(n => realFetch(String(url).replace(/index\.pck$/, 'index' + n + '.pck'), options)));
+    const bad = halves.find(h => !h.ok);
+    if (bad) return bad;
+    const joined = new ReadableStream({
+      async start(out) {
+        try {
+          for (const half of halves) {
+            const reader = half.body.getReader();
+            for (let next = await reader.read(); !next.done; next = await reader.read()) out.enqueue(next.value);
+          }
+          out.close();
+        } catch (error) { out.error(error); }
+      }});
+    return new Response(joined.pipeThrough(new DecompressionStream('gzip')), {headers: {'Content-Type': 'application/octet-stream'}});
+  }
+  if (!String(url).endsWith('index.wasm')) return realFetch(url, options);
+  const packed = await realFetch(url + '.gz', options);
+  if (!packed.ok) return packed;
+  return new Response(packed.body.pipeThrough(new DecompressionStream('gzip')),
+    {headers: {'Content-Type': 'application/wasm'}});
+};
+</script>
+
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #120e14;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	<style>
+#status { background: #120e14; }
+#status-splash.fullsize--true { object-fit: cover; }
+@media (max-aspect-ratio: 1/1) { #status-splash.fullsize--true { inset: auto; top: 0; left: -42.5vw; width: 185vw; max-width: none; height: 104vw; -webkit-mask-image: linear-gradient(#000 75%, #0000); mask-image: linear-gradient(#000 75%, #0000); } }
+#status-progress { appearance: none; -webkit-appearance: none; bottom: 15%; width: min(520px, 70%); height: 20px; border: 3px solid #e8b054; border-radius: 14px; background: #2a1c12; overflow: hidden; box-shadow: 0 0 0 3px #5c3616, 0 8px 24px #0009; }
+#status-progress::-webkit-progress-bar { background: #2a1c12; }
+#status-progress::-webkit-progress-value { background: linear-gradient(#c4ea5c, #5e9a26); border-radius: 0 9px 9px 0; transition: width .25s; }
+#status-progress::-moz-progress-bar { background: linear-gradient(#c4ea5c, #5e9a26); }
+#loading-words, #loading-tip { position: absolute; left: 6%; right: 6%; text-align: center; font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; color: #fff6e0; text-shadow: 0 2px 6px #000b; }
+#loading-words { bottom: calc(15% + 38px); font-weight: 800; font-size: 20px; }
+#loading-tip { bottom: 7%; font-size: 17px; color: #e6d9bd; transition: opacity .4s; }
+</style>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const status = document.getElementById('status'), bar = document.getElementById('status-progress');
+  if (!status || !bar) return;
+  const words = document.createElement('div'), tip = document.createElement('div');
+  words.id = 'loading-words'; tip.id = 'loading-tip';
+  status.append(words, tip);
+  const tips = ['He is not asleep on purpose. Be gentle.', 'Moss goes in your bag, the bag goes in the cauldron, and the cauldron gives you magic.',
+    'Clean a whole side and the wizard can turn it over.', 'Lost? Hold H and the game shows you what is left.', 'Osric Pim lost sixteen things. Not all of them are on the giant.',
+    'Bodkin has a cat. She allows one hand at a time.', 'With sticky boots, just walk into his stone.', 'A moss clump with eyes is full of magic. Hit it three times.'];
+  let at = Math.floor(Math.random() * tips.length);
+  tip.textContent = tips[at];
+  const turn = setInterval(() => { tip.style.opacity = 0; setTimeout(() => { tip.textContent = tips[at = (at + 1) % tips.length]; tip.style.opacity = 1; }, 400); }, 5000);
+  const look = setInterval(() => {
+    if (!status.isConnected) { clearInterval(look); clearInterval(turn); return; }
+    const notice = document.getElementById('status-notice').style.display === 'block';
+    words.style.display = tip.style.display = notice ? 'none' : 'block';
+    const share = bar.hasAttribute('value') && bar.max > 0 ? bar.value / bar.max : 0;
+    words.textContent = share > 0.995 ? 'Growing the moss\u2026' : 'Loading  ' + Math.floor(share * 100) + '%';
+  }, 100);
+});
+</script>
+</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="loading.jpg" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":57533024,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
