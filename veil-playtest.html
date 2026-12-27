@@ -34,10 +34,10 @@
     <a class="crumb" href="game.html?g=the-veil">&larr; The Veil</a>
     <div>
       <h1>The Veil: full game</h1>
-      <p class="sub">Playtest build 53, for Windows 10 or 11. All 16 chapters.</p>
+      <p class="sub">Playtest build 58, for Windows 10 or 11. All 16 chapters.</p>
     </div>
     <p>This is an unfinished test version, up for a short time. Expect bugs.</p>
-    <button id="go" class="ghost big" type="button">Download (278 MB)</button>
+    <button id="go" class="ghost big" type="button">Download (290 MB)</button>
     <div id="state" hidden>
       <progress id="bar" max="1" value="0" aria-label="Download progress"></progress>
       <p id="msg" role="status"></p>
@@ -59,13 +59,13 @@
   </main>
   <script>
   (function () {
-    var BASE = 'https://raw.githubusercontent.com/jafetmora79-lab/finnie-s-gamehub/playtest/veil-full/TheVeil_playtest_53.part';
-    var NAME = 'TheVeil_Playtest_53.zip', TOTAL = 291315233;
+    var BASE = 'https://raw.githubusercontent.com/jafetmora79-lab/finnie-s-gamehub/playtest/veil-full/TheVeil_playtest_58.part';
+    var NAME = 'TheVeil_Playtest_58.zip', TOTAL = 303617907;
     var SUMS = [
-      'ac517126f5420b71e6752246331f0358af15acd61ae9f5e9329fdb588bb59488',
-      'ca74d6a7436af95ede28440ee7c3dcc78d7ae1818ee41992d87a8b0ef107056f',
-      'c3c6f78a6b1e2ebd3f2dc21144c5d09d60d00f81ed1749b578b96ad17a8d3652',
-      '7350d66ce07028e747c202547003c046d6bdc88b5c29dcea4cf42d965bb712ee'];
+      'f329ceb49fea286026340ff9a03f975226cf513cf4877049f10c17bf7ca19a3f',
+      '78d4fe964835c26542b8dd82a649fa877f880c90cb0eb23888eb848e564ea33f',
+      'f652d33f0b8f5f229751a3f35c2cc98516d189121dc64441e4f31b6e32ace9ea',
+      'f68da4866ea3e1df4a06da7d8574b1a67468bc9aff70a68175360531143c241d'];
     var $ = function (id) { return document.getElementById(id); };
     var parts = [], busy = false;
     function mb(n) { return Math.round(n / 1048576); }
