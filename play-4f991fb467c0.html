@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, nofollow">
   <title>The Veil: full game playtest | Finnie's GameHub</title>
   <meta name="description" content="Download the full playtest version of The Veil for Windows.">
   <meta name="theme-color" content="#0f1029">
@@ -34,10 +34,10 @@
     <a class="crumb" href="game.html?g=the-veil">&larr; The Veil</a>
     <div>
       <h1>The Veil: full game</h1>
-      <p class="sub">Playtest build 69, for Windows 10 or 11. All 16 chapters.</p>
+      <p class="sub">Playtest build 73, for Windows 10 or 11. All 16 chapters.</p>
     </div>
-    <p>This is an unfinished test version, up for a short time. Expect bugs.</p>
-    <button id="go" class="ghost big" type="button">Download (312 MB)</button>
+    <p>This is an unfinished test version, up for a short time. Expect bugs. Please keep this link to yourself.</p>
+    <button id="go" class="ghost big" type="button">Download (313 MB)</button>
     <div id="state" hidden>
       <progress id="bar" max="1" value="0" aria-label="Download progress"></progress>
       <p id="msg" role="status"></p>
@@ -59,13 +59,13 @@
   </main>
   <script>
   (function () {
-    var BASE = 'https://raw.githubusercontent.com/jafetmora79-lab/finnie-s-gamehub/playtest/veil-full/TheVeil_playtest_69.part';
-    var NAME = 'TheVeil_Playtest_69.zip', TOTAL = 327526965;
+    var BASE = 'https://raw.githubusercontent.com/jafetmora79-lab/finnie-s-gamehub/playtest/veil-full/TheVeil_playtest_73.part';
+    var NAME = 'TheVeil_Playtest_73.zip', TOTAL = 328603042;
     var SUMS = [
-      '13be5a0c480279cb25ae25a95f478c377b6901cf6866a0257fa01e798c7367e1',
-      '867fcdb0db8bd5185462cdfec8137c4886a2ce5832c31736f92bb8c465ff41ee',
-      'b34ca59589ebaba4616f004ad4a40bffac2e282e3293c081b8f771afe1dc0b7d',
-      'b7b0d92ceb2ba6ca4f9c2d07e16470a70b306e6ceba4a3fd21ccb3e8cf308128'];
+      '5c22640e884e2c76984e8c32c60a8240d90c20a8f2d2b12001d2f3818cb20dc8',
+      '6ca382bc759c1e3486d672670e1b7b0d7500b3bf329899eb46adc687499c64b3',
+      'caf42f4c20bc4a973d4dc9316683c1efeb70abcfb3e68b9e44a942f422cce734',
+      '4bfb91cbbc38de5df940df4d935df827a5ab3d7ba0b0f439b4adf5995bf45159'];
     var $ = function (id) { return document.getElementById(id); };
     var parts = [], busy = false;
     function mb(n) { return Math.round(n / 1048576); }
